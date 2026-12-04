@@ -1,0 +1,140 @@
+{
+  "caught": 9,
+  "total": 10,
+  "packets": [
+    {
+      "packet": "P01",
+      "area": "Receiving",
+      "expected": [
+        "missing_lot"
+      ],
+      "fired": [
+        "missing_lot"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.023
+    },
+    {
+      "packet": "P02",
+      "area": "Receiving",
+      "expected": [
+        "quantity_conflict"
+      ],
+      "fired": [
+        "quantity_conflict"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.019
+    },
+    {
+      "packet": "P03",
+      "area": "Shipping",
+      "expected": [
+        "no_receiving_record"
+      ],
+      "fired": [
+        "no_receiving_record"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.013
+    },
+    {
+      "packet": "P04",
+      "area": "Shipping",
+      "expected": [
+        "over_shipped"
+      ],
+      "fired": [
+        "over_shipped"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.006
+    },
+    {
+      "packet": "P05",
+      "area": "Supplier reply",
+      "expected": [
+        "duplicate_lot"
+      ],
+      "fired": [
+        "duplicate_lot"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.004
+    },
+    {
+      "packet": "P06",
+      "area": "Supplier reply",
+      "expected": [
+        "pack_date_mismatch"
+      ],
+      "fired": [
+        "pack_date_mismatch"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.026
+    },
+    {
+      "packet": "P07",
+      "area": "Recall",
+      "expected": [
+        "evidence_does_not_add_up"
+      ],
+      "fired": [
+        "evidence_does_not_add_up"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.005
+    },
+    {
+      "packet": "P08",
+      "area": "Receiving",
+      "expected": [
+        "missing_kde:ref_doc_number"
+      ],
+      "fired": [
+        "missing_kde:ref_doc_number"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.012
+    },
+    {
+      "packet": "P09",
+      "area": "Receiving",
+      "expected": [
+        "missing_lot",
+        "quantity_conflict"
+      ],
+      "fired": [
+        "missing_lot",
+        "quantity_conflict"
+      ],
+      "extra": [],
+      "result": "Caught",
+      "ms": 0.012
+    },
+    {
+      "packet": "P10",
+      "area": "Shipping",
+      "expected": [
+        "product_lot_mismatch"
+      ],
+      "fired": [
+        "over_shipped"
+      ],
+      "extra": [
+        "over_shipped"
+      ],
+      "result": "Missed",
+      "ms": 0.009
+    }
+  ]
+}

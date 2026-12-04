@@ -2,3 +2,4 @@
 # These are optional, for developers:
 reportlab>=4.0      # data/tools/generate_documents.py: redraw the sample PDFs
 playwright>=1.40    # evidence/tests and frontend/tests: browser tests (then run: playwright install chromium)
+anthropic>=2.0       # backend/reader.py: read your own uploaded documents with Claude (needs ANTHROPIC_API_KEY)

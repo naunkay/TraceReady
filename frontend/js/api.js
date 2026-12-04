@@ -53,6 +53,12 @@
     LOT = b.timeline.recallLot;
     b.timeline.events.forEach(function (e) { if (EVENTS[e.index]) EVENTS[e.index].ts = fromIso(e.at); });
     S.hist = dec(b.history);
+    // past cases in history.json: their shipments feed the product flow, and their sheets get the standard column headings
+    var HEADS = { tabRecv: RECV_H, tabShip: SHIP_H, sheetTab: RESP_H, logTab: INC_H };
+    S.hist.forEach(function (h) {
+      Object.keys(h.shipments || {}).forEach(function (lot) { S.ship[lot] = h.shipments[lot]; });
+      (h.tabs || []).forEach(function (tb) { if (!tb.head) tb.head = HEADS[tb.n] || []; });
+    });
     Object.keys(b.openCases).forEach(function (id) { S.cases[id] = dec(b.openCases[id]); });
     deriveChecks();  // problems are found from the document fields
     // document pictures come from data/documents/previews/ instead of being drawn in the page
@@ -145,9 +151,9 @@
   }
   // required disclosure: what is synthetic or simulated in this prototype
   var SYNTH = {
-    en: 'Prototype · Synthetic data (fictional companies, lots and people) · Simulated inbox and story clock · AI extraction simulated with checked answers · Not connected to real email, ERP or FDA systems',
-    zh: '原型 · 合成資料（公司、批號與人物皆為虛構）· 模擬信箱與故事時鐘 · AI 讀取以預先核對的答案模擬 · 未連接真實 email、ERP 或 FDA 系統',
-    es: 'Prototipo · Datos sintéticos (empresas, lotes y personas ficticias) · Buzón y reloj simulados · Extracción de IA simulada con respuestas verificadas · Sin conexión a correo, ERP ni sistemas de la FDA reales'
+    en: 'Prototype · Synthetic data (fictional companies, lots and people) · Simulated inbox and story clock · AI extraction simulated for the sample shipment; your own uploads are read by Claude · Not connected to real email, ERP or FDA systems',
+    zh: '原型 · 合成資料（公司、批號與人物皆為虛構）· 模擬信箱與故事時鐘 · 範例貨運的 AI 讀取為模擬；你上傳的文件由 Claude 讀取 · 未連接真實 email、ERP 或 FDA 系統',
+    es: 'Prototipo · Datos sintéticos (empresas, lotes y personas ficticias) · Buzón y reloj simulados · Extracción de IA simulada en el envío de ejemplo; tus archivos los lee Claude · Sin conexión a correo, ERP ni sistemas de la FDA reales'
   };
   function footer() { var f = document.getElementById('synth'); if (f) f.textContent = SYNTH[S.lang] || SYNTH.en; }
   var _render0 = render0;

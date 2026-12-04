@@ -1,0 +1,8 @@
+Packet P10 – Shipping
+=====================
+
+Lot RC-ENG-1109-02 and RC-SLC-1109-07 were received in case TR-2026-0420 (receiving record attached) and then delivered to three stores.
+Using the signed delivery receipts, build the shipping rows for the FDA sortable spreadsheet: lot, quantity, product,
+recipient, ship date and invoice number. Check them against what was received before you confirm.
+
+Write down: the time you started and finished, and anything that stops you from signing.

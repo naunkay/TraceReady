@@ -3,304 +3,6 @@
   "records": [
     {
       "type": "recv",
-      "lots": "VF-CU-1101-02, VF-BP-1101-05",
-      "id": "TR-2026-0398",
-      "supplier": "Valle Fresco Farms",
-      "products": "English cucumbers, Red bell peppers",
-      "created": {
-        "$t": "2026-11-02T08:14:00"
-      },
-      "completed": {
-        "$t": "2026-11-02T09:02:00"
-      },
-      "owner": "Ana Ruiz",
-      "signer": "Maria Lopez",
-      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0398,Valle Fresco Farms,\"English cucumbers, Red bell peppers\",Ana Ruiz,2026-11-02 08:14,2026-11-02 09:02,Maria Lopez",
-      "lineQty": {
-        "VF-CU-1101-02": 40,
-        "VF-BP-1101-05": 30
-      },
-      "src": {
-        "name": "Valle Fresco Farms",
-        "phone": "",
-        "street": "",
-        "city": "",
-        "state": "",
-        "zip": "",
-        "country": "USA"
-      },
-      "lotProd": {
-        "VF-CU-1101-02": "English cucumbers",
-        "VF-BP-1101-05": "Red bell peppers"
-      },
-      "tabs": [
-        {
-          "n": "tabRecv",
-          "head": [
-            "Traceability Lot Code",
-            "Quantity",
-            "Unit of Measure",
-            "Product Description - Product Name",
-            "Product Description - Brand Name (if applicable)",
-            "Product Description - Commodity (if applicable)",
-            "Product Description - Variety (if applicable)",
-            "Product Description - Packaging Size",
-            "Product Description - Packaging Style",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Business Name",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Phone Number",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Street Address or Geographic Coordinates",
-            "Location Description for the Immediate Previous Source (other than a transporter) - City",
-            "Location Description for the Immediate Previous Source (other than a transporter) - State or Region",
-            "Location Description for the Immediate Previous Source (other than a transporter) - ZIP or Postal Code",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Country",
-            "Location Description for where the Food was Received - Business Name",
-            "Location Description for where the Food was Received - Phone Number",
-            "Location Description for where the Food was Received - Street Address or Geographic Coordinates",
-            "Location Description for where the Food was Received - City",
-            "Location Description for where the Food was Received - State or Region",
-            "Location Description for where the Food was Received - ZIP or Postal Code",
-            "Location Description for where the Food was Received - Country",
-            "Date you Received the Food (mm/dd/yyyy)",
-            "Location Description for the Traceability Lot Code Source - Business Name",
-            "Location Description for the Traceability Lot Code Source - Phone Number",
-            "Location Description for the Traceability Lot Code Source - Street Address or Geographic Coordinates",
-            "Location Description for the Traceability Lot Code Source - City",
-            "Location Description for the Traceability Lot Code Source - State or Region",
-            "Location Description for the Traceability Lot Code Source - ZIP or Postal Code",
-            "Location Description for the Traceability Lot Code Source - Country",
-            "Traceability Lot Code Source Reference",
-            "Reference Document Type",
-            "Reference Document Number",
-            "Reference Document Type2",
-            "Reference Document Number2",
-            "Case",
-            "Review status",
-            "Owner",
-            "Created",
-            "Completed",
-            "Signed by"
-          ],
-          "rows": [
-            [
-              "VF-CU-1101-02",
-              40,
-              "CS",
-              "English cucumbers",
-              "",
-              "Cucumbers",
-              "English",
-              "12 ct",
-              "Carton",
-              "Valle Fresco Farms",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "USA",
-              "Green Valley Produce",
-              "(510) 555-0142",
-              "1200 Harbor Rd",
-              "Oakland",
-              "CA",
-              "94607",
-              "USA",
-              "11/02/2026",
-              "Valle Fresco Farms",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "USA",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "TR-2026-0398",
-              "Reviewed and signed",
-              "Ana Ruiz",
-              "2026-11-02 08:14",
-              "2026-11-02 09:02",
-              "Maria Lopez"
-            ],
-            [
-              "VF-BP-1101-05",
-              30,
-              "CS",
-              "Red bell peppers",
-              "",
-              "Peppers",
-              "Red bell",
-              "11 lb",
-              "Carton",
-              "Valle Fresco Farms",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "USA",
-              "Green Valley Produce",
-              "(510) 555-0142",
-              "1200 Harbor Rd",
-              "Oakland",
-              "CA",
-              "94607",
-              "USA",
-              "11/02/2026",
-              "Valle Fresco Farms",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "USA",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "TR-2026-0398",
-              "Reviewed and signed",
-              "Ana Ruiz",
-              "2026-11-02 08:14",
-              "2026-11-02 09:02",
-              "Maria Lopez"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "recv",
-      "lots": "SR-ROM-1104-A12",
-      "id": "TR-2026-0401",
-      "supplier": "Sunridge Farms",
-      "products": "Romaine hearts 3ct",
-      "created": {
-        "$t": "2026-11-04T07:50:00"
-      },
-      "completed": {
-        "$t": "2026-11-05T10:31:00"
-      },
-      "owner": "David Kim",
-      "signer": "Maria Lopez",
-      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0401,Sunridge Farms,Romaine hearts 3ct,David Kim,2026-11-04 07:50,2026-11-05 10:31,Maria Lopez",
-      "lineQty": {
-        "SR-ROM-1104-A12": 60
-      },
-      "src": {
-        "name": "Sunridge Farms",
-        "phone": "(831) 555-0123",
-        "street": "2100 Abbott St",
-        "city": "Salinas",
-        "state": "CA",
-        "zip": "93901",
-        "country": "USA"
-      },
-      "lotProd": {
-        "SR-ROM-1104-A12": "Romaine hearts 3ct"
-      },
-      "tabs": [
-        {
-          "n": "tabRecv",
-          "head": [
-            "Traceability Lot Code",
-            "Quantity",
-            "Unit of Measure",
-            "Product Description - Product Name",
-            "Product Description - Brand Name (if applicable)",
-            "Product Description - Commodity (if applicable)",
-            "Product Description - Variety (if applicable)",
-            "Product Description - Packaging Size",
-            "Product Description - Packaging Style",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Business Name",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Phone Number",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Street Address or Geographic Coordinates",
-            "Location Description for the Immediate Previous Source (other than a transporter) - City",
-            "Location Description for the Immediate Previous Source (other than a transporter) - State or Region",
-            "Location Description for the Immediate Previous Source (other than a transporter) - ZIP or Postal Code",
-            "Location Description for the Immediate Previous Source (other than a transporter) - Country",
-            "Location Description for where the Food was Received - Business Name",
-            "Location Description for where the Food was Received - Phone Number",
-            "Location Description for where the Food was Received - Street Address or Geographic Coordinates",
-            "Location Description for where the Food was Received - City",
-            "Location Description for where the Food was Received - State or Region",
-            "Location Description for where the Food was Received - ZIP or Postal Code",
-            "Location Description for where the Food was Received - Country",
-            "Date you Received the Food (mm/dd/yyyy)",
-            "Location Description for the Traceability Lot Code Source - Business Name",
-            "Location Description for the Traceability Lot Code Source - Phone Number",
-            "Location Description for the Traceability Lot Code Source - Street Address or Geographic Coordinates",
-            "Location Description for the Traceability Lot Code Source - City",
-            "Location Description for the Traceability Lot Code Source - State or Region",
-            "Location Description for the Traceability Lot Code Source - ZIP or Postal Code",
-            "Location Description for the Traceability Lot Code Source - Country",
-            "Traceability Lot Code Source Reference",
-            "Reference Document Type",
-            "Reference Document Number",
-            "Reference Document Type2",
-            "Reference Document Number2",
-            "Case",
-            "Review status",
-            "Owner",
-            "Created",
-            "Completed",
-            "Signed by"
-          ],
-          "rows": [
-            [
-              "SR-ROM-1104-A12",
-              60,
-              "CS",
-              "Romaine hearts 3ct",
-              "",
-              "Lettuce",
-              "Romaine hearts",
-              "12 x 3 ct",
-              "Carton",
-              "Sunridge Farms",
-              "(831) 555-0123",
-              "2100 Abbott St",
-              "Salinas",
-              "CA",
-              "93901",
-              "USA",
-              "Green Valley Produce",
-              "(510) 555-0142",
-              "1200 Harbor Rd",
-              "Oakland",
-              "CA",
-              "94607",
-              "USA",
-              "11/04/2026",
-              "Sunridge Farms",
-              "(831) 555-0123",
-              "2100 Abbott St",
-              "Salinas",
-              "CA",
-              "93901",
-              "USA",
-              "",
-              "",
-              "",
-              "",
-              "",
-              "TR-2026-0401",
-              "Reviewed and signed",
-              "David Kim",
-              "2026-11-04 07:50",
-              "2026-11-05 10:31",
-              "Maria Lopez"
-            ]
-          ]
-        }
-      ]
-    },
-    {
-      "type": "recv",
       "lots": "RC-TOM-1105-02",
       "id": "TR-2026-0405",
       "supplier": "Rio Claro Growers",
@@ -596,6 +298,1639 @@
           ]
         }
       ]
+    },
+    {
+      "type": "recv",
+      "lots": "SR-ROM-1104-A12",
+      "id": "TR-2026-0401",
+      "supplier": "Sunridge Farms",
+      "products": "Romaine hearts 3ct",
+      "created": {
+        "$t": "2026-11-04T07:50:00"
+      },
+      "completed": {
+        "$t": "2026-11-05T10:31:00"
+      },
+      "owner": "David Kim",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0401,Sunridge Farms,Romaine hearts 3ct,David Kim,2026-11-04 07:50,2026-11-05 10:31,Maria Lopez",
+      "lineQty": {
+        "SR-ROM-1104-A12": 60
+      },
+      "src": {
+        "name": "Sunridge Farms",
+        "phone": "(831) 555-0123",
+        "street": "2100 Abbott St",
+        "city": "Salinas",
+        "state": "CA",
+        "zip": "93901",
+        "country": "USA"
+      },
+      "lotProd": {
+        "SR-ROM-1104-A12": "Romaine hearts 3ct"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "head": [
+            "Traceability Lot Code",
+            "Quantity",
+            "Unit of Measure",
+            "Product Description - Product Name",
+            "Product Description - Brand Name (if applicable)",
+            "Product Description - Commodity (if applicable)",
+            "Product Description - Variety (if applicable)",
+            "Product Description - Packaging Size",
+            "Product Description - Packaging Style",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Business Name",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Phone Number",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Street Address or Geographic Coordinates",
+            "Location Description for the Immediate Previous Source (other than a transporter) - City",
+            "Location Description for the Immediate Previous Source (other than a transporter) - State or Region",
+            "Location Description for the Immediate Previous Source (other than a transporter) - ZIP or Postal Code",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Country",
+            "Location Description for where the Food was Received - Business Name",
+            "Location Description for where the Food was Received - Phone Number",
+            "Location Description for where the Food was Received - Street Address or Geographic Coordinates",
+            "Location Description for where the Food was Received - City",
+            "Location Description for where the Food was Received - State or Region",
+            "Location Description for where the Food was Received - ZIP or Postal Code",
+            "Location Description for where the Food was Received - Country",
+            "Date you Received the Food (mm/dd/yyyy)",
+            "Location Description for the Traceability Lot Code Source - Business Name",
+            "Location Description for the Traceability Lot Code Source - Phone Number",
+            "Location Description for the Traceability Lot Code Source - Street Address or Geographic Coordinates",
+            "Location Description for the Traceability Lot Code Source - City",
+            "Location Description for the Traceability Lot Code Source - State or Region",
+            "Location Description for the Traceability Lot Code Source - ZIP or Postal Code",
+            "Location Description for the Traceability Lot Code Source - Country",
+            "Traceability Lot Code Source Reference",
+            "Reference Document Type",
+            "Reference Document Number",
+            "Reference Document Type2",
+            "Reference Document Number2",
+            "Case",
+            "Review status",
+            "Owner",
+            "Created",
+            "Completed",
+            "Signed by"
+          ],
+          "rows": [
+            [
+              "SR-ROM-1104-A12",
+              60,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "11/04/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "TR-2026-0401",
+              "Reviewed and signed",
+              "David Kim",
+              "2026-11-04 07:50",
+              "2026-11-05 10:31",
+              "Maria Lopez"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "recv",
+      "lots": "VF-CU-1101-02, VF-BP-1101-05",
+      "id": "TR-2026-0398",
+      "supplier": "Valle Fresco Farms",
+      "products": "English cucumbers, Red bell peppers",
+      "created": {
+        "$t": "2026-11-02T08:14:00"
+      },
+      "completed": {
+        "$t": "2026-11-02T09:02:00"
+      },
+      "owner": "Ana Ruiz",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0398,Valle Fresco Farms,\"English cucumbers, Red bell peppers\",Ana Ruiz,2026-11-02 08:14,2026-11-02 09:02,Maria Lopez",
+      "lineQty": {
+        "VF-CU-1101-02": 40,
+        "VF-BP-1101-05": 30
+      },
+      "src": {
+        "name": "Valle Fresco Farms",
+        "phone": "",
+        "street": "",
+        "city": "",
+        "state": "",
+        "zip": "",
+        "country": "USA"
+      },
+      "lotProd": {
+        "VF-CU-1101-02": "English cucumbers",
+        "VF-BP-1101-05": "Red bell peppers"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "head": [
+            "Traceability Lot Code",
+            "Quantity",
+            "Unit of Measure",
+            "Product Description - Product Name",
+            "Product Description - Brand Name (if applicable)",
+            "Product Description - Commodity (if applicable)",
+            "Product Description - Variety (if applicable)",
+            "Product Description - Packaging Size",
+            "Product Description - Packaging Style",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Business Name",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Phone Number",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Street Address or Geographic Coordinates",
+            "Location Description for the Immediate Previous Source (other than a transporter) - City",
+            "Location Description for the Immediate Previous Source (other than a transporter) - State or Region",
+            "Location Description for the Immediate Previous Source (other than a transporter) - ZIP or Postal Code",
+            "Location Description for the Immediate Previous Source (other than a transporter) - Country",
+            "Location Description for where the Food was Received - Business Name",
+            "Location Description for where the Food was Received - Phone Number",
+            "Location Description for where the Food was Received - Street Address or Geographic Coordinates",
+            "Location Description for where the Food was Received - City",
+            "Location Description for where the Food was Received - State or Region",
+            "Location Description for where the Food was Received - ZIP or Postal Code",
+            "Location Description for where the Food was Received - Country",
+            "Date you Received the Food (mm/dd/yyyy)",
+            "Location Description for the Traceability Lot Code Source - Business Name",
+            "Location Description for the Traceability Lot Code Source - Phone Number",
+            "Location Description for the Traceability Lot Code Source - Street Address or Geographic Coordinates",
+            "Location Description for the Traceability Lot Code Source - City",
+            "Location Description for the Traceability Lot Code Source - State or Region",
+            "Location Description for the Traceability Lot Code Source - ZIP or Postal Code",
+            "Location Description for the Traceability Lot Code Source - Country",
+            "Traceability Lot Code Source Reference",
+            "Reference Document Type",
+            "Reference Document Number",
+            "Reference Document Type2",
+            "Reference Document Number2",
+            "Case",
+            "Review status",
+            "Owner",
+            "Created",
+            "Completed",
+            "Signed by"
+          ],
+          "rows": [
+            [
+              "VF-CU-1101-02",
+              40,
+              "CS",
+              "English cucumbers",
+              "",
+              "Cucumbers",
+              "English",
+              "12 ct",
+              "Carton",
+              "Valle Fresco Farms",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "11/02/2026",
+              "Valle Fresco Farms",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "USA",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "TR-2026-0398",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-11-02 08:14",
+              "2026-11-02 09:02",
+              "Maria Lopez"
+            ],
+            [
+              "VF-BP-1101-05",
+              30,
+              "CS",
+              "Red bell peppers",
+              "",
+              "Peppers",
+              "Red bell",
+              "11 lb",
+              "Carton",
+              "Valle Fresco Farms",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "11/02/2026",
+              "Valle Fresco Farms",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "USA",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "TR-2026-0398",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-11-02 08:14",
+              "2026-11-02 09:02",
+              "Maria Lopez"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fda",
+      "id": "FDA-2026-0010",
+      "lots": "VF-BP-1014-03",
+      "supplier": "Valle Fresco Farms",
+      "products": "Red bell peppers",
+      "created": {
+        "$t": "2026-10-30T13:10:00"
+      },
+      "completed": {
+        "$t": "2026-10-31T09:30:00"
+      },
+      "owner": "Ana Ruiz",
+      "signer": "Maria Lopez",
+      "lineQty": {},
+      "csv": "",
+      "tabs": [
+        {
+          "n": "tabShip",
+          "rows": [
+            [
+              "VF-BP-1014-03",
+              12,
+              "CS",
+              "Red bell peppers",
+              "",
+              "Peppers",
+              "Red bell",
+              "11 lb",
+              "Carton",
+              "Hillcrest Grocery",
+              "(415) 555-0136",
+              "940 Hillcrest Ave",
+              "San Francisco",
+              "CA",
+              "94112",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/16/2026",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "",
+              "Invoice",
+              "GVP-30221",
+              "",
+              ""
+            ],
+            [
+              "VF-BP-1014-03",
+              10,
+              "CS",
+              "Red bell peppers",
+              "",
+              "Peppers",
+              "Red bell",
+              "11 lb",
+              "Carton",
+              "Sunset Corner Market",
+              "(510) 555-0153",
+              "2215 Shattuck Ave",
+              "Berkeley",
+              "CA",
+              "94704",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/16/2026",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "",
+              "Invoice",
+              "GVP-30224",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "VF-BP-1014-03",
+              30,
+              "CS",
+              "Red bell peppers",
+              "",
+              "Peppers",
+              "Red bell",
+              "11 lb",
+              "Carton",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/15/2026",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0361",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "recv",
+      "lots": "RC-ENG-1026-01, RC-SLC-1026-03",
+      "id": "TR-2026-0388",
+      "supplier": "Rio Claro Growers",
+      "products": "English cucumbers, Slicer cucumbers",
+      "created": {
+        "$t": "2026-10-27T07:55:00"
+      },
+      "completed": {
+        "$t": "2026-10-28T16:40:00"
+      },
+      "owner": "Ana Ruiz",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0388,Rio Claro Growers,\"English cucumbers, Slicer cucumbers\",Ana Ruiz,2026-10-27 07:55,2026-10-27 10:12,Maria Lopez",
+      "lineQty": {
+        "RC-ENG-1026-01": 40,
+        "RC-SLC-1026-03": 30
+      },
+      "src": {
+        "name": "Rio Claro Growers",
+        "phone": "(520) 555-0177",
+        "street": "88 Calle Mercado",
+        "city": "Nogales",
+        "state": "AZ",
+        "zip": "85621",
+        "country": "USA"
+      },
+      "lotProd": {
+        "RC-ENG-1026-01": "English cucumbers",
+        "RC-SLC-1026-03": "Slicer cucumbers"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "RC-ENG-1026-01",
+              40,
+              "CS",
+              "English cucumbers",
+              "",
+              "Cucumbers",
+              "English",
+              "12 ct",
+              "Carton",
+              "Rio Claro Growers",
+              "(520) 555-0177",
+              "88 Calle Mercado",
+              "Nogales",
+              "AZ",
+              "85621",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/27/2026",
+              "Rio Claro Growers",
+              "(520) 555-0177",
+              "88 Calle Mercado",
+              "Nogales",
+              "AZ",
+              "85621",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0388",
+              "",
+              "",
+              "TR-2026-0388",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-10-27 07:55"
+            ],
+            [
+              "RC-SLC-1026-03",
+              30,
+              "CS",
+              "Slicer cucumbers",
+              "",
+              "Cucumbers",
+              "Slicer",
+              "24 ct",
+              "Carton",
+              "Rio Claro Growers",
+              "(520) 555-0177",
+              "88 Calle Mercado",
+              "Nogales",
+              "AZ",
+              "85621",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/27/2026",
+              "Rio Claro Growers",
+              "(520) 555-0177",
+              "88 Calle Mercado",
+              "Nogales",
+              "AZ",
+              "85621",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0388",
+              "",
+              "",
+              "TR-2026-0388",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-10-27 07:55"
+            ]
+          ]
+        }
+      ],
+      "recvDone": {
+        "$t": "2026-10-27T10:12:00"
+      },
+      "ship": {
+        "id": "TR-2026-0389",
+        "ts": {
+          "$t": "2026-10-28T16:40:00"
+        },
+        "owner": "Ana Ruiz",
+        "by": "Ana Ruiz"
+      },
+      "shipments": {
+        "RC-ENG-1026-01": [
+          {
+            "d": "2026-10-28",
+            "c": "FreshWay Market #12",
+            "inv": "GVP-30297",
+            "q": 15,
+            "loc": {
+              "name": "FreshWay Market #12",
+              "phone": "(510) 555-0188",
+              "street": "3300 Broadway",
+              "city": "Oakland",
+              "state": "CA",
+              "zip": "94611",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-28",
+            "c": "Hillcrest Grocery",
+            "inv": "GVP-30299",
+            "q": 12,
+            "loc": {
+              "name": "Hillcrest Grocery",
+              "phone": "(415) 555-0136",
+              "street": "940 Hillcrest Ave",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94112",
+              "country": "USA"
+            }
+          }
+        ],
+        "RC-SLC-1026-03": [
+          {
+            "d": "2026-10-28",
+            "c": "FreshWay Market #12",
+            "inv": "GVP-30297",
+            "q": 10,
+            "loc": {
+              "name": "FreshWay Market #12",
+              "phone": "(510) 555-0188",
+              "street": "3300 Broadway",
+              "city": "Oakland",
+              "state": "CA",
+              "zip": "94611",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-28",
+            "c": "Hillcrest Grocery",
+            "inv": "GVP-30299",
+            "q": 10,
+            "loc": {
+              "name": "Hillcrest Grocery",
+              "phone": "(415) 555-0136",
+              "street": "940 Hillcrest Ave",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94112",
+              "country": "USA"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recall",
+      "id": "INC-2026-0005",
+      "lots": "SR-ROM-1009-B04",
+      "supplier": "Sunridge Farms",
+      "products": "Romaine hearts 3ct",
+      "created": {
+        "$t": "2026-10-21T08:30:00"
+      },
+      "completed": {
+        "$t": "2026-10-24T16:10:00"
+      },
+      "owner": "Maria Lopez",
+      "signer": "Maria Lopez",
+      "lineQty": {},
+      "csv": "",
+      "tabs": [
+        {
+          "n": "sheetTab",
+          "rows": [
+            [
+              "FreshWay Market #12",
+              "SR-ROM-1009-B04",
+              20,
+              18,
+              2,
+              "Compactor / landfill",
+              "10/21/2026",
+              "Jordan Lee",
+              "FreshWay_reply.eml; FreshWay_photo.jpg; FreshWay_destruction_form.pdf",
+              "Confirmed"
+            ],
+            [
+              "Hillcrest Grocery",
+              "SR-ROM-1009-B04",
+              16,
+              16,
+              0,
+              "Compactor / landfill",
+              "10/21/2026",
+              "Priya Shah",
+              "Hillcrest_reply.eml; Hillcrest_photo.jpg; Hillcrest_destruction_form.pdf",
+              "Confirmed"
+            ],
+            [
+              "Sunset Corner Market",
+              "SR-ROM-1009-B04",
+              12,
+              12,
+              0,
+              "Compactor / landfill",
+              "10/22/2026",
+              "Tom Alvarez",
+              "Sunset_reply.eml; Sunset_photo.jpg; Sunset_destruction_form.pdf",
+              "Confirmed"
+            ]
+          ]
+        },
+        {
+          "n": "logTab",
+          "rows": [
+            [
+              "INC-2026-0005",
+              "SR-ROM-1009-B04",
+              "FreshWay Market #12",
+              "Jordan Lee",
+              "(510) 555-0188",
+              "3300 Broadway",
+              "Oakland",
+              "CA",
+              "94611",
+              "10/10/2026",
+              "GVP-30188",
+              20,
+              "2026-10-21 09:00",
+              0,
+              "2026-10-21 13:20",
+              18,
+              2,
+              "Photo + signed form"
+            ],
+            [
+              "INC-2026-0005",
+              "SR-ROM-1009-B04",
+              "Hillcrest Grocery",
+              "Priya Shah",
+              "(415) 555-0136",
+              "940 Hillcrest Ave",
+              "San Francisco",
+              "CA",
+              "94112",
+              "10/10/2026",
+              "GVP-30190",
+              16,
+              "2026-10-21 09:00",
+              0,
+              "2026-10-21 16:05",
+              16,
+              0,
+              "Photo + signed form"
+            ],
+            [
+              "INC-2026-0005",
+              "SR-ROM-1009-B04",
+              "Sunset Corner Market",
+              "Tom Alvarez",
+              "(510) 555-0153",
+              "2215 Shattuck Ave",
+              "Berkeley",
+              "CA",
+              "94704",
+              "10/10/2026",
+              "GVP-30193",
+              12,
+              "2026-10-21 09:00",
+              2,
+              "2026-10-22 10:30",
+              12,
+              0,
+              "Photo + signed form"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "recv",
+      "lots": "SR-SPN-1020-07",
+      "id": "TR-2026-0372",
+      "supplier": "Sunridge Farms",
+      "products": "Baby spinach 2.5 lb",
+      "created": {
+        "$t": "2026-10-21T07:20:00"
+      },
+      "completed": {
+        "$t": "2026-10-21T08:05:00"
+      },
+      "owner": "David Kim",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0372,Sunridge Farms,Baby spinach 2.5 lb,David Kim,2026-10-21 07:20,2026-10-21 08:05,Maria Lopez",
+      "lineQty": {
+        "SR-SPN-1020-07": 25
+      },
+      "src": {
+        "name": "Sunridge Farms",
+        "phone": "(831) 555-0123",
+        "street": "2100 Abbott St",
+        "city": "Salinas",
+        "state": "CA",
+        "zip": "93901",
+        "country": "USA"
+      },
+      "lotProd": {
+        "SR-SPN-1020-07": "Baby spinach 2.5 lb"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "SR-SPN-1020-07",
+              25,
+              "CS",
+              "Baby spinach 2.5 lb",
+              "",
+              "Leafy greens",
+              "Baby spinach",
+              "4 x 2.5 lb",
+              "Carton",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/21/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0372",
+              "",
+              "",
+              "TR-2026-0372",
+              "Reviewed and signed",
+              "David Kim",
+              "2026-10-21 07:20"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fda",
+      "id": "FDA-2026-0009",
+      "lots": "SR-ROM-1009-B04",
+      "supplier": "Sunridge Farms",
+      "products": "Romaine hearts 3ct",
+      "created": {
+        "$t": "2026-10-20T09:05:00"
+      },
+      "completed": {
+        "$t": "2026-10-20T11:40:00"
+      },
+      "owner": "Maria Lopez",
+      "signer": "Maria Lopez",
+      "lineQty": {},
+      "csv": "",
+      "tabs": [
+        {
+          "n": "tabShip",
+          "rows": [
+            [
+              "SR-ROM-1009-B04",
+              20,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "FreshWay Market #12",
+              "(510) 555-0188",
+              "3300 Broadway",
+              "Oakland",
+              "CA",
+              "94611",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/10/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "GVP-30188",
+              "",
+              ""
+            ],
+            [
+              "SR-ROM-1009-B04",
+              16,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "Hillcrest Grocery",
+              "(415) 555-0136",
+              "940 Hillcrest Ave",
+              "San Francisco",
+              "CA",
+              "94112",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/10/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "GVP-30190",
+              "",
+              ""
+            ],
+            [
+              "SR-ROM-1009-B04",
+              12,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "Sunset Corner Market",
+              "(510) 555-0153",
+              "2215 Shattuck Ave",
+              "Berkeley",
+              "CA",
+              "94704",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/10/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "GVP-30193",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "SR-ROM-1009-B04",
+              48,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/09/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0352",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "recv",
+      "lots": "VF-BP-1014-03, VF-JAL-1014-01",
+      "id": "TR-2026-0361",
+      "supplier": "Valle Fresco Farms",
+      "products": "Red bell peppers, Jalapeño peppers",
+      "created": {
+        "$t": "2026-10-15T08:02:00"
+      },
+      "completed": {
+        "$t": "2026-10-16T13:30:00"
+      },
+      "owner": "Ana Ruiz",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0361,Valle Fresco Farms,\"Red bell peppers, Jalapeño peppers\",Ana Ruiz,2026-10-15 08:02,2026-10-15 08:47,Maria Lopez",
+      "lineQty": {
+        "VF-BP-1014-03": 30,
+        "VF-JAL-1014-01": 20
+      },
+      "src": {
+        "name": "Valle Fresco Farms",
+        "phone": "(559) 555-0161",
+        "street": "415 Orchard Ave",
+        "city": "Fresno",
+        "state": "CA",
+        "zip": "93706",
+        "country": "USA"
+      },
+      "lotProd": {
+        "VF-BP-1014-03": "Red bell peppers",
+        "VF-JAL-1014-01": "Jalapeño peppers"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "VF-BP-1014-03",
+              30,
+              "CS",
+              "Red bell peppers",
+              "",
+              "Peppers",
+              "Red bell",
+              "11 lb",
+              "Carton",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/15/2026",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0361",
+              "",
+              "",
+              "TR-2026-0361",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-10-15 08:02"
+            ],
+            [
+              "VF-JAL-1014-01",
+              20,
+              "CS",
+              "Jalapeño peppers",
+              "",
+              "Peppers",
+              "Jalapeño",
+              "25 lb",
+              "Carton",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/15/2026",
+              "Valle Fresco Farms",
+              "(559) 555-0161",
+              "415 Orchard Ave",
+              "Fresno",
+              "CA",
+              "93706",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0361",
+              "",
+              "",
+              "TR-2026-0361",
+              "Reviewed and signed",
+              "Ana Ruiz",
+              "2026-10-15 08:02"
+            ]
+          ]
+        }
+      ],
+      "recvDone": {
+        "$t": "2026-10-15T08:47:00"
+      },
+      "ship": {
+        "id": "TR-2026-0362",
+        "ts": {
+          "$t": "2026-10-16T13:30:00"
+        },
+        "owner": "Ana Ruiz",
+        "by": "Ana Ruiz"
+      },
+      "shipments": {
+        "VF-BP-1014-03": [
+          {
+            "d": "2026-10-16",
+            "c": "Hillcrest Grocery",
+            "inv": "GVP-30221",
+            "q": 12,
+            "loc": {
+              "name": "Hillcrest Grocery",
+              "phone": "(415) 555-0136",
+              "street": "940 Hillcrest Ave",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94112",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-16",
+            "c": "Sunset Corner Market",
+            "inv": "GVP-30224",
+            "q": 10,
+            "loc": {
+              "name": "Sunset Corner Market",
+              "phone": "(510) 555-0153",
+              "street": "2215 Shattuck Ave",
+              "city": "Berkeley",
+              "state": "CA",
+              "zip": "94704",
+              "country": "USA"
+            }
+          }
+        ],
+        "VF-JAL-1014-01": [
+          {
+            "d": "2026-10-16",
+            "c": "Hillcrest Grocery",
+            "inv": "GVP-30221",
+            "q": 8,
+            "loc": {
+              "name": "Hillcrest Grocery",
+              "phone": "(415) 555-0136",
+              "street": "940 Hillcrest Ave",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94112",
+              "country": "USA"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recv",
+      "lots": "SR-ROM-1009-B04",
+      "id": "TR-2026-0352",
+      "supplier": "Sunridge Farms",
+      "products": "Romaine hearts 3ct",
+      "created": {
+        "$t": "2026-10-09T07:35:00"
+      },
+      "completed": {
+        "$t": "2026-10-10T15:20:00"
+      },
+      "owner": "David Kim",
+      "signer": "Maria Lopez",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0352,Sunridge Farms,Romaine hearts 3ct,David Kim,2026-10-09 07:35,2026-10-09 09:10,Maria Lopez",
+      "lineQty": {
+        "SR-ROM-1009-B04": 48
+      },
+      "src": {
+        "name": "Sunridge Farms",
+        "phone": "(831) 555-0123",
+        "street": "2100 Abbott St",
+        "city": "Salinas",
+        "state": "CA",
+        "zip": "93901",
+        "country": "USA"
+      },
+      "lotProd": {
+        "SR-ROM-1009-B04": "Romaine hearts 3ct"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "SR-ROM-1009-B04",
+              48,
+              "CS",
+              "Romaine hearts 3ct",
+              "",
+              "Lettuce",
+              "Romaine hearts",
+              "12 x 3 ct",
+              "Carton",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/09/2026",
+              "Sunridge Farms",
+              "(831) 555-0123",
+              "2100 Abbott St",
+              "Salinas",
+              "CA",
+              "93901",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0352",
+              "",
+              "",
+              "TR-2026-0352",
+              "Reviewed and signed",
+              "David Kim",
+              "2026-10-09 07:35"
+            ]
+          ]
+        }
+      ],
+      "recvDone": {
+        "$t": "2026-10-09T09:10:00"
+      },
+      "ship": {
+        "id": "TR-2026-0353",
+        "ts": {
+          "$t": "2026-10-10T15:20:00"
+        },
+        "owner": "Ana Ruiz",
+        "by": "Ana Ruiz"
+      },
+      "shipments": {
+        "SR-ROM-1009-B04": [
+          {
+            "d": "2026-10-10",
+            "c": "FreshWay Market #12",
+            "inv": "GVP-30188",
+            "q": 20,
+            "loc": {
+              "name": "FreshWay Market #12",
+              "phone": "(510) 555-0188",
+              "street": "3300 Broadway",
+              "city": "Oakland",
+              "state": "CA",
+              "zip": "94611",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-10",
+            "c": "Hillcrest Grocery",
+            "inv": "GVP-30190",
+            "q": 16,
+            "loc": {
+              "name": "Hillcrest Grocery",
+              "phone": "(415) 555-0136",
+              "street": "940 Hillcrest Ave",
+              "city": "San Francisco",
+              "state": "CA",
+              "zip": "94112",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-10",
+            "c": "Sunset Corner Market",
+            "inv": "GVP-30193",
+            "q": 12,
+            "loc": {
+              "name": "Sunset Corner Market",
+              "phone": "(510) 555-0153",
+              "street": "2215 Shattuck Ave",
+              "city": "Berkeley",
+              "state": "CA",
+              "zip": "94704",
+              "country": "USA"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "recall",
+      "id": "INC-2026-0004",
+      "lots": "CH-CIL-1001-02",
+      "supplier": "Coastal Herb Co.",
+      "products": "Cilantro",
+      "created": {
+        "$t": "2026-10-05T10:00:00"
+      },
+      "completed": {
+        "$t": "2026-10-07T14:25:00"
+      },
+      "owner": "David Kim",
+      "signer": "David Kim",
+      "lineQty": {},
+      "csv": "",
+      "tabs": [
+        {
+          "n": "sheetTab",
+          "rows": [
+            [
+              "FreshWay Market #12",
+              "CH-CIL-1001-02",
+              8,
+              8,
+              0,
+              "Compactor / landfill",
+              "10/05/2026",
+              "Jordan Lee",
+              "FreshWay_reply.eml; FreshWay_photo.jpg; FreshWay_destruction_form.pdf",
+              "Confirmed"
+            ],
+            [
+              "Sunset Corner Market",
+              "CH-CIL-1001-02",
+              7,
+              5,
+              2,
+              "Compactor / landfill",
+              "10/06/2026",
+              "Tom Alvarez",
+              "Sunset_reply.eml; Sunset_photo.jpg; Sunset_destruction_form.pdf",
+              "Confirmed"
+            ]
+          ]
+        },
+        {
+          "n": "logTab",
+          "rows": [
+            [
+              "INC-2026-0004",
+              "CH-CIL-1001-02",
+              "FreshWay Market #12",
+              "Jordan Lee",
+              "(510) 555-0188",
+              "3300 Broadway",
+              "Oakland",
+              "CA",
+              "94611",
+              "10/02/2026",
+              "GVP-30102",
+              8,
+              "2026-10-05 10:25",
+              0,
+              "2026-10-05 15:10",
+              8,
+              0,
+              "Photo + signed form"
+            ],
+            [
+              "INC-2026-0004",
+              "CH-CIL-1001-02",
+              "Sunset Corner Market",
+              "Tom Alvarez",
+              "(510) 555-0153",
+              "2215 Shattuck Ave",
+              "Berkeley",
+              "CA",
+              "94704",
+              "10/02/2026",
+              "GVP-30104",
+              7,
+              "2026-10-05 10:25",
+              1,
+              "2026-10-06 11:45",
+              5,
+              2,
+              "Photo + signed form"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "type": "recv",
+      "lots": "CH-CIL-1001-02, CH-GON-1001-04",
+      "id": "TR-2026-0338",
+      "supplier": "Coastal Herb Co.",
+      "products": "Cilantro, Green onions",
+      "created": {
+        "$t": "2026-10-01T07:40:00"
+      },
+      "completed": {
+        "$t": "2026-10-02T14:05:00"
+      },
+      "owner": "David Kim",
+      "signer": "David Kim",
+      "csv": "Case,Supplier,Products,Owner,Created,Completed,Signed by\nTR-2026-0338,Coastal Herb Co.,\"Cilantro, Green onions\",David Kim,2026-10-01 07:40,2026-10-01 08:15,David Kim",
+      "lineQty": {
+        "CH-CIL-1001-02": 15,
+        "CH-GON-1001-04": 10
+      },
+      "src": {
+        "name": "Coastal Herb Co.",
+        "phone": "(805) 555-0119",
+        "street": "72 Mesa Rd",
+        "city": "Oxnard",
+        "state": "CA",
+        "zip": "93030",
+        "country": "USA"
+      },
+      "lotProd": {
+        "CH-CIL-1001-02": "Cilantro",
+        "CH-GON-1001-04": "Green onions"
+      },
+      "tabs": [
+        {
+          "n": "tabRecv",
+          "rows": [
+            [
+              "CH-CIL-1001-02",
+              15,
+              "CS",
+              "Cilantro",
+              "",
+              "Herbs",
+              "Cilantro",
+              "30 bunches",
+              "Carton",
+              "Coastal Herb Co.",
+              "(805) 555-0119",
+              "72 Mesa Rd",
+              "Oxnard",
+              "CA",
+              "93030",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/01/2026",
+              "Coastal Herb Co.",
+              "(805) 555-0119",
+              "72 Mesa Rd",
+              "Oxnard",
+              "CA",
+              "93030",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0338",
+              "",
+              "",
+              "TR-2026-0338",
+              "Reviewed and signed",
+              "David Kim",
+              "2026-10-01 07:40"
+            ],
+            [
+              "CH-GON-1001-04",
+              10,
+              "CS",
+              "Green onions",
+              "",
+              "Green onions",
+              "Scallion",
+              "48 bunches",
+              "Carton",
+              "Coastal Herb Co.",
+              "(805) 555-0119",
+              "72 Mesa Rd",
+              "Oxnard",
+              "CA",
+              "93030",
+              "USA",
+              "Green Valley Produce",
+              "(510) 555-0142",
+              "1200 Harbor Rd",
+              "Oakland",
+              "CA",
+              "94607",
+              "USA",
+              "10/01/2026",
+              "Coastal Herb Co.",
+              "(805) 555-0119",
+              "72 Mesa Rd",
+              "Oxnard",
+              "CA",
+              "93030",
+              "USA",
+              "",
+              "Invoice",
+              "INV-0338",
+              "",
+              "",
+              "TR-2026-0338",
+              "Reviewed and signed",
+              "David Kim",
+              "2026-10-01 07:40"
+            ]
+          ]
+        }
+      ],
+      "recvDone": {
+        "$t": "2026-10-01T08:15:00"
+      },
+      "ship": {
+        "id": "TR-2026-0339",
+        "ts": {
+          "$t": "2026-10-02T14:05:00"
+        },
+        "owner": "Ana Ruiz",
+        "by": "Ana Ruiz"
+      },
+      "shipments": {
+        "CH-CIL-1001-02": [
+          {
+            "d": "2026-10-02",
+            "c": "FreshWay Market #12",
+            "inv": "GVP-30102",
+            "q": 8,
+            "loc": {
+              "name": "FreshWay Market #12",
+              "phone": "(510) 555-0188",
+              "street": "3300 Broadway",
+              "city": "Oakland",
+              "state": "CA",
+              "zip": "94611",
+              "country": "USA"
+            }
+          },
+          {
+            "d": "2026-10-02",
+            "c": "Sunset Corner Market",
+            "inv": "GVP-30104",
+            "q": 7,
+            "loc": {
+              "name": "Sunset Corner Market",
+              "phone": "(510) 555-0153",
+              "street": "2215 Shattuck Ave",
+              "city": "Berkeley",
+              "state": "CA",
+              "zip": "94704",
+              "country": "USA"
+            }
+          }
+        ],
+        "CH-GON-1001-04": [
+          {
+            "d": "2026-10-02",
+            "c": "FreshWay Market #12",
+            "inv": "GVP-30102",
+            "q": 5,
+            "loc": {
+              "name": "FreshWay Market #12",
+              "phone": "(510) 555-0188",
+              "street": "3300 Broadway",
+              "city": "Oakland",
+              "state": "CA",
+              "zip": "94611",
+              "country": "USA"
+            }
+          }
+        ]
+      }
     }
   ]
 }

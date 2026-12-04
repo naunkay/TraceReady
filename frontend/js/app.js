@@ -924,8 +924,8 @@ function step5(t, tp, li, c) {
   H.push('<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start"><section class="card" style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:14px"><div style="display:none;align-items:center"><h2 style="margin:0;font-size:20px">' + esc(t.fileTitle) + '</h2>' + q(tp.file) + '</div>');
   H.push(recSheet(t, tp, S.hist.filter(function (h) { return h.id === c.id; })[0], 'c-' + c.id) + '</section>');
   H.push('<section class="card" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:20px">' + esc(t.valueTitle) + '</h2>');
-  [[t.mTime, tp.time, dur(c.tDone - c.tStart), t.measured, 'meas', tp.measured], [t.mCaught, tp.caught, ps.length ? ps.length + ' / ' + ps.length : t.noneP, t.measured, 'meas', tp.measured], [t.mBase, tp.base, t.mBaseV, t.assumption, 'assu', tp.assumption]].forEach(function (m) {
-    H.push('<div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid #EEF0EC"><div style="font-size:15px;color:#3B4550;display:flex;align-items:center">' + esc(m[0]) + q(m[1], 'rt') + '</div><div style="font-size:28px;font-weight:700">' + esc(m[2]) + '</div><div style="display:flex;align-items:center"><span class="chip ' + m[4] + '">' + esc(m[3]) + '</span>' + q(m[5], 'rt') + '</div></div>');
+  [[t.vTime, tp.vTime, t.vTimeV, t.vEst, 'assu', tp.vEst, t.vTimeSub], [t.vCaught, tp.vCaught, t.vCaughtV, t.vMeas, 'meas', tp.vMeas, t.vCaughtSub], [t.mBaseT, tp.baseT, t.mBaseTV, t.timedTeam, 'upd', tp.timedTeam, t.mBaseSub]].forEach(function (m) {
+    H.push('<div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid #EEF0EC"><div style="font-size:15px;color:#3B4550;display:flex;align-items:center">' + esc(m[0]) + q(m[1], 'rt') + '</div><div style="font-size:28px;font-weight:700">' + esc(m[2]) + '</div><div style="display:flex;align-items:center"><span class="chip ' + m[4] + '">' + esc(m[3]) + '</span>' + q(m[5], 'rt') + '</div>' + (m[6] ? '<div style="font-size:14px;color:#4A535C;line-height:1.45">' + esc(m[6]) + '</div>' : '') + '</div>');
   });
   H.push('</section></div>');
   if (false) H.push('<div style="font-size:16px;color:#4A535C">' + esc(S.lang === 'zh' ? '想看 FDA 調閱紀錄？按「新增案件」選 S3。' : (S.lang === 'es' ? '¿Quieres ver una solicitud de la FDA? Crea un nuevo caso y elige S3.' : 'Want to see an FDA request? Start a new case and pick S3.')) + '</div>');
@@ -1044,7 +1044,7 @@ add({
   tyFda: ['FDA request', 'FDA 調閱', 'Solicitud FDA'],
   histLot: ['Lot code', '批號', 'Código de lote'],
   traceBtn: ['Trace', '追溯', 'Rastrear'],
-  histSub: ['Completed records. Search by date (created or completed that day) or by lot code.', '已完成的紀錄。可以用日期（當天建立或完成）或批號搜尋。', 'Registros completados. Busca por fecha (creados o completados ese día) o por código de lote.'],
+  histSub: ['Completed records. Search by date (created or completed that day) or lot code, or filter by supplier, product and type.', '已完成的紀錄。可以用日期（當天建立或完成）或批號搜尋，也能依供應商、產品和類型篩選。', 'Registros completados. Busca por fecha (creados o completados ese día) o código de lote, o filtra por proveedor, producto y tipo.'],
   rRecall: ['Recall of lot {lot}: {c} of {n} customers confirmed; our stock {h}', '批號 {lot} 召回中：{n} 家客戶中 {c} 家已回覆；自家庫存{h}', 'Retiro del lote {lot}: {c} de {n} clientes confirmaron; inventario {h}'],
   hDone: ['on hold', '已封存', 'retenido'],
   hNot: ['not on hold yet', '尚未封存', 'aún sin retener'],
@@ -1323,6 +1323,7 @@ add({
   matchL: ['Matching lot', '符合的批號', 'Lote que coincide'],
   buildFda: ['Build FDA spreadsheet', '產生 FDA 試算表', 'Generar hoja para la FDA'],
   sendFda: ['Send to FDA', '寄給 FDA', 'Enviar a la FDA'],
+  fdaPortal: ['Open FDA Safety Reporting Portal ↗', '開啟 FDA 安全通報入口網站 ↗', 'Abrir el Portal de Reportes de Seguridad de la FDA ↗'],
   fdaSent: ['Sent to FDA {d} · answered in {x}', '{d} 已寄給 FDA · 花了 {x}', 'Enviado a la FDA {d} · respondido en {x}'],
   recallCard: ['Recall', '召回', 'Retiro'],
   recallFrom: ['Recall notice from Rio Claro Growers', 'Rio Claro Growers 召回通知', 'Aviso de retiro de Rio Claro Growers'],
@@ -1486,13 +1487,65 @@ function incRow(rows, t, tp) {
 function lotRecord(lot) { lot = (lot || '').toUpperCase(); return S.hist.filter(function (h) { return h.type === 'recv' && h.lineQty && h.lineQty[lot] != null; })[0] || null; }
 function traceBlock(t, lot) {
   var rec = lotRecord(lot); if (!rec) return '<div class="card" style="font-size:17px;color:#912018;background:#FEF6F5;border-color:#F3A29B">' + esc(t.notFound) + '</div>';
-  var out = S.ship[lot] || [], r = rec.lineQty[lot], s = out.reduce(function (n, o) { return n + o.q; }, 0), recalled = S.inc && S.inc.recall && S.inc.recall.flagged && S.inc.lot === lot;
+  var out = S.ship[lot] || [], r = rec.lineQty[lot], s = out.reduce(function (n, o) { return n + o.q; }, 0), recalled = lotStatus(lot) === 'recalled';
   var H = ['<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-family:\'Courier New\',monospace;font-size:20px;font-weight:700">' + esc(lot) + '</span><span style="color:#5B636B;font-size:14px">' + esc(fmt(t.foundIn, { id: rec.id })) + '</span>' + (recalled ? '<span class="chip miss">' + esc(t.recalledChip) + '</span>' : '') + '</div>'];
   H.push('<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:stretch"><div class="node" style="flex:1 1 200px"><div class="lbl">' + esc(t.cameFrom) + '</div><div style="font-size:17px;font-weight:700;margin-top:6px">' + esc(rec.supplier) + '</div><div style="font-size:14px;color:#4A535C">' + esc(rec.products) + '</div><div style="font-size:14px;color:#4A535C">' + esc(t.colCreated) + ' ' + stamp(rec.created).slice(0, 10) + '</div></div><div class="arrow" aria-hidden="true">→</div>');
   H.push('<div class="node" style="flex:1 1 220px;border-color:#1F6F5C;background:#EAF3EF"><div class="lbl">' + esc(t.ourWh) + '</div><div style="font-size:17px;font-weight:700;margin-top:6px">Green Valley Produce</div><div style="font-size:14px;color:#4A535C">Oakland, CA</div><div style="font-size:14px;margin-top:4px">' + esc(fmt(t.lotInfo, { r: r, s: s, h: r - s })) + '</div></div><div class="arrow" aria-hidden="true">→</div><div class="node" style="flex:1.3 1 260px"><div class="lbl">' + esc(t.wentTo) + '</div>');
   if (out.length) out.forEach(function (o) { H.push('<div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:5px 0;border-bottom:1px solid #EEF0EC"><span style="font-weight:600">' + esc(o.c) + '</span><span style="color:#4A535C">' + o.q + ' CS · ' + o.d + '</span></div>'); });
   else H.push('<div style="font-size:14px;color:#6B737B;margin-top:6px">' + esc(t.noOut) + '</div>');
   H.push('</div></div>');
+  return H.join('');
+}
+add({
+  ltTitle: ['All lots in our warehouse records', '倉庫紀錄中的所有批號', 'Todos los lotes en nuestros registros'],
+  ltSub: ['Click a lot to see where it came from and where it went.', '點一個批號，看它從哪裡來、送去哪裡。', 'Haz clic en un lote para ver de dónde vino y a dónde fue.'],
+  ltAll: ['All', '全部', 'Todos'], ltActive: ['Active', '正常', 'Activos'], ltRecalled: ['Recalled', '已召回', 'Retirados'], ltOnHand: ['Stock on hand', '仍有庫存', 'Con existencias'],
+  ltLot: ['Lot code', '批號', 'Lote'], ltProd: ['Product', '產品', 'Producto'], ltSup: ['Supplier', '供應商', 'Proveedor'], ltRecv: ['Received', '收貨', 'Recibido'],
+  ltShip: ['Shipped', '已出貨', 'Enviado'], ltHand: ['On hand', '庫存', 'En almacén'], ltStatus: ['Status', '狀態', 'Estado'],
+  ltOpen: ['Recall open', '召回處理中', 'Retiro en curso'], ltFda: ['FDA request', 'FDA 調閱', 'Solicitud FDA'],
+  ltTrace: ['Trace', '追溯', 'Rastrear'], ltNone: ['No lots match this filter.', '沒有符合的批號。', 'Ningún lote coincide.'],
+  ltSum: ['{n} lots · {r} recalled · {h} CS on hand', '{n} 個批號 · {r} 個已召回 · 庫存 {h} 箱', '{n} lotes · {r} retirados · {h} CS en almacén']
+});
+// recalled: a finished recall in history, or the story's recall once the lot is blocked; open: the story's recall before that
+function lotStatus(lot) {
+  lot = (lot || '').toUpperCase();
+  var inHist = S.hist.some(function (h) { return h.type === 'recall' && (h.lots || '').toUpperCase().split(/,\s*/).indexOf(lot) >= 0; });
+  if (inHist || (S.inc && S.inc.lot === lot && S.inc.recall && S.inc.recall.flagged)) return 'recalled';
+  if (S.inc && S.inc.lot === lot && S.inc.recall) return 'open';
+  if (S.recall && S.recall.lot === lot && !S.recall.closed) return 'open';
+  return 'active';
+}
+function allLots() {
+  var seen = {}, out = [];
+  S.hist.forEach(function (h) {
+    if (h.type !== 'recv' || !h.lineQty) return;
+    Object.keys(h.lineQty).forEach(function (lot) {
+      if (seen[lot]) return; seen[lot] = 1;
+      var r = +h.lineQty[lot] || 0, sh = (S.ship[lot] || []).reduce(function (n, o) { return n + (+o.q || 0); }, 0);
+      out.push({ lot: lot, product: canonProd((h.lotProd || {})[lot] || h.products), supplier: histSupOf(h), date: h.created, rec: h.id, r: r, s: sh, h: Math.max(0, r - sh), st: lotStatus(lot),
+        fda: S.hist.some(function (x) { return x.type === 'fda' && (x.lots || '').indexOf(lot) >= 0; }) });
+    });
+  });
+  var rank = { recalled: 0, open: 1, active: 2 };
+  return out.sort(function (a, b) { return rank[a.st] - rank[b.st] || b.date - a.date; });
+}
+function lotTable(t) {
+  var lots = allLots(), f = S.lotF || 'all';
+  var shown = lots.filter(function (l) { return f === 'all' || (f === 'recalled' ? l.st !== 'active' : f === 'active' ? l.st === 'active' : l.h > 0); });
+  var nR = lots.filter(function (l) { return l.st === 'recalled'; }).length, nH = lots.reduce(function (n, l) { return n + l.h; }, 0);
+  var H = ['<section class="card" style="padding:0;overflow:hidden"><div style="padding:18px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #EEF0EC"><div style="flex:1 1 300px"><div style="font-size:20px;font-weight:700">' + esc(t.ltTitle) + '</div><div style="font-size:14px;color:#5B636B;margin-top:2px">' + esc(t.ltSub) + ' ' + esc(fmt(t.ltSum, { n: lots.length, r: nR, h: nH })) + '</div></div>'];
+  H.push('<div style="display:flex;gap:6px;flex-wrap:wrap">' + [['all', t.ltAll, lots.length], ['active', t.ltActive, lots.filter(function (l) { return l.st === 'active'; }).length], ['recalled', t.ltRecalled, lots.filter(function (l) { return l.st !== 'active'; }).length], ['hand', t.ltOnHand, lots.filter(function (l) { return l.h > 0; }).length]].map(function (x) {
+    return '<button type="button" class="tab ' + (f === x[0] ? 'on' : '') + '" ' + A(function () { set({ lotF: x[0] }); }) + '>' + esc(x[1]) + ' (' + x[2] + ')</button>'; }).join('') + '</div></div>');
+  var cols = 'grid-template-columns:1.3fr 1.3fr 1.2fr 1fr .7fr .7fr 1.2fr .6fr';
+  H.push('<div style="overflow-x:auto"><div style="min-width:900px"><div class="crow head" style="' + cols + '">' + [t.ltLot, t.ltProd, t.ltSup, t.ltRecv, t.ltShip, t.ltHand, t.ltStatus, ''].map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>');
+  if (!shown.length) H.push('<div style="padding:20px;color:#6B737B">' + esc(t.ltNone) + '</div>');
+  shown.forEach(function (l) {
+    var go = A(function () { set({ lotQ: l.lot, lotShown: l.lot }); window.scrollTo(0, 0); });
+    var chip = l.st === 'recalled' ? '<span class="chip miss">' + esc(t.ltRecalled) + '</span>' : l.st === 'open' ? '<span class="chip pend">' + esc(t.ltOpen) + '</span>' : '<span class="chip ok">' + esc(t.ltActive) + '</span>';
+    if (l.fda) chip += '<span class="chip upd">' + esc(t.ltFda) + '</span>';
+    H.push('<div class="crow ' + (S.lotShown && S.lotShown.toUpperCase() === l.lot ? 'sel' : '') + '" style="' + cols + (l.st === 'recalled' ? ';background:#FFF8F7' : '') + '"><strong style="font-family:\'Courier New\',monospace;font-size:14px">' + esc(l.lot) + '</strong><span style="font-size:14px">' + esc(l.product) + '</span><span style="font-size:14px">' + esc(l.supplier) + '</span><span style="font-size:14px">' + l.r + ' CS<div style="font-size:12px;color:#6B737B">' + stamp(l.date).slice(0, 10) + '</div></span><span style="font-size:14px">' + l.s + ' CS</span><span style="font-size:14px;font-weight:' + (l.h ? 700 : 400) + (l.h && l.st !== 'active' ? ';color:#912018' : '') + '">' + l.h + ' CS</span><span style="display:flex;gap:4px;flex-wrap:wrap">' + chip + '</span><span><button type="button" class="btn ghost sm" ' + go + '>' + esc(t.ltTrace) + '</button></span></div>');
+  });
+  H.push('</div></div></section>');
   return H.join('');
 }
 function traceView(t, tp, li) {
@@ -1505,6 +1558,7 @@ function traceView(t, tp, li) {
     if (S.inc && S.inc.lot === S.lotShown.toUpperCase()) H.push('<div><button type="button" class="btn" ' + A(function () { S.inc.unread = false; set({ view: 'incident' }); }) + '>' + esc(t.openInc) + ' · ' + esc(S.inc.id) + '</button></div>');
     H.push('</section>');
   }
+  H.push(lotTable(t));
   H.push('</main>');
   return H.join('');
 }
@@ -1536,7 +1590,7 @@ function incView(t, tp, li) {
         F.sentTs = now(); ilog('il_sendfda');
         S.hist.unshift({ type: 'fda', id: 'FDA-2026-0012', lots: fdaLots().join(', '), supplier: 'Rio Claro Growers', products: 'English cucumbers, Slicer cucumbers', created: F.reqTs, completed: F.sentTs, owner: I.owner, signer: I.owner, csv: toCsv([SHIP_H].concat(sr)) + '\n\n' + toCsv([RECV_H].concat(rr)), lineQty: {}, tabs: [{ n: 'tabShip', head: SHIP_H, rows: sr }, { n: 'tabRecv', head: RECV_H, rows: rr }] });
         render0();
-      }) + '>' + esc(t.sendFda) + '</button></div>');
+      }) + '>' + esc(t.sendFda) + '</button><a class="btn ghost" href="https://www.safetyreporting.fda.gov" target="_blank" rel="noopener noreferrer" style="margin-left:12px;text-decoration:none">' + esc(t.fdaPortal) + '</a></div>');
     } else H.push('<div style="display:flex;gap:12px;flex-wrap:wrap">' + copyBtn(t, tp, toCsv([SHIP_H].concat(sr)), 'i-ship').replace(esc(t.copy), esc(t.copyShip)) + copyBtn(t, tp, toCsv([RECV_H].concat(rr)), 'i-recv').replace(esc(t.copy), esc(t.copyRecv)) + '</div>');
   }
   H.push('</section>');
@@ -2007,14 +2061,47 @@ function typeChips(t, h) {
   if (h.ship) a.push([t.tyShip, 'pend']);
   return '<span style="display:flex;gap:4px;flex-wrap:wrap">' + a.map(function (x) { return '<span class="chip ' + x[1] + '">' + esc(x[0]) + '</span>'; }).join('') + '</span>';
 }
+add({
+  histSup: ['Supplier', '供應商', 'Proveedor'],
+  histProd: ['Product', '產品', 'Producto'],
+  histAll: ['All', '全部', 'Todos'],
+  noMatch: ['No records match these filters.', '沒有符合這些篩選條件的紀錄。', 'Ningún registro coincide con estos filtros.']
+});
+// History filters: one clean supplier name, product names matched to the product list, and the record's types
+function histSupOf(h) { return (h.supplier || '').replace(/,?\s+(LLC|Inc\.?|Corp\.?)$/i, '').trim(); }
+function canonProd(n) {
+  var low = (n || '').toLowerCase(), words = function (k) { return k.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; }); };
+  var hit = Object.keys(DESC).filter(function (k) { return words(k).every(function (w) { return low.indexOf(w.replace(/s$/, '')) >= 0; }); })[0];
+  return hit || (n || '').trim();
+}
+function histProdsOf(h) {
+  var out = [];
+  (h.tabs || []).forEach(function (tb) { if (tb.n === 'tabRecv' || tb.n === 'tabShip') (tb.rows || []).forEach(function (r) { if (r[3]) out.push(canonProd(r[3])); }); });
+  if (!out.length) (h.products || '').split(/,\s*/).forEach(function (x) { if (x) out.push(canonProd(x)); });
+  return out.filter(function (x, i) { return out.indexOf(x) === i; });
+}
+function histTypesOf(h) { var a = [h.type]; if (h.ship) a.push('ship'); return a; }
+function histSelect(id, label, cur, opts, t) {
+  return '<label style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">' + esc(label) + '<select id="' + id + '" class="inp" style="width:auto;max-width:220px">' +
+    '<option value="">' + esc(t.histAll) + '</option>' + opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === cur ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>';
+}
+root.addEventListener('change', function (e) {
+  var id = e.target.id, k = { histSupSel: 'histSup', histProdSel: 'histProd', histTypeSel: 'histType' }[id];
+  if (k) { var o = { histOpen: null }; o[k] = e.target.value; set(o); }
+});
 function signerOf(h) { return h.ship && h.ship.by !== h.signer ? h.signer + ' · ' + h.ship.by : h.signer; }
 function histView(t, tp) {
   var lotq = (S.histLot || '').toUpperCase();
-  var list = S.hist.filter(function (h) { return (!S.histDate || ymd(h.created) === S.histDate || ymd(h.completed) === S.histDate || (h.recvDone && ymd(h.recvDone) === S.histDate)) && (!lotq || (h.lots || '').toUpperCase().indexOf(lotq) >= 0); });
+  var list = S.hist.filter(function (h) { return (!S.histDate || ymd(h.created) === S.histDate || ymd(h.completed) === S.histDate || (h.recvDone && ymd(h.recvDone) === S.histDate)) && (!lotq || (h.lots || '').toUpperCase().indexOf(lotq) >= 0)
+    && (!S.histSup || histSupOf(h) === S.histSup) && (!S.histProd || histProdsOf(h).indexOf(S.histProd) >= 0) && (!S.histType || histTypesOf(h).indexOf(S.histType) >= 0); });
   var allRecv = []; S.hist.forEach(function (h) { if (h.type === 'recv') (h.tabs[0].rows || []).forEach(function (r) { allRecv.push(r); }); });
+  var uniq = function (f) { var a = []; S.hist.forEach(function (h) { [].concat(f(h)).forEach(function (x) { if (x && a.indexOf(x) < 0) a.push(x); }); }); return a.sort().map(function (x) { return [x, x]; }); };
+  var typeOpts = [['recv', t.tyRecv], ['ship', t.tyShip], ['fda', t.tyFda], ['recall', t.tyRecall]];
+  var anyF = S.histDate || S.histLot || S.histSup || S.histProd || S.histType;
+  var filt = histSelect('histSupSel', t.histSup, S.histSup || '', uniq(histSupOf), t) + histSelect('histProdSel', t.histProd, S.histProd || '', uniq(histProdsOf), t) + histSelect('histTypeSel', t.typeL, S.histType || '', typeOpts, t);
   var H = ['<main class="wrap" style="padding:28px 24px 48px;display:flex;flex-direction:column;gap:20px">'];
   H.push('<div><h1 style="margin:0 0 6px;font-size:32px;display:flex;align-items:center">' + esc(t.navHist) + q(tp.navHist) + '</h1><p style="margin:0;font-size:18px;color:#4A535C">' + esc(t.histSub) + '</p></div>');
-  H.push('<div class="card" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">' + esc(t.pickDate) + '<input id="histDate" type="date" class="inp" style="width:auto" value="' + esc(S.histDate) + '"></label><label style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">' + esc(t.histLot) + '<input id="histLot" class="inp" style="width:220px;font-family:\'Courier New\',monospace" placeholder="' + LOT + '" value="' + esc(S.histLot) + '"></label><button type="button" class="btn ghost sm" ' + (S.histDate || S.histLot ? '' : 'disabled') + ' ' + A(function () { set({ histDate: '', histLot: '', histOpen: null }); }) + '>' + esc(t.showAll) + '</button><span style="color:#5B636B;font-size:15px">' + list.length + ' / ' + S.hist.length + '</span><span style="flex:1"></span>' + copyBtn(t, tp, toCsv([RECV_H.concat(EXTRA_H)].concat(allRecv)), 'all-recv').replace(esc(t.copy), esc(t.exportAll)) + '</div>');
+  H.push('<div class="card" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">' + esc(t.pickDate) + '<input id="histDate" type="date" class="inp" style="width:auto" value="' + esc(S.histDate) + '"></label><label style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600">' + esc(t.histLot) + '<input id="histLot" class="inp" style="width:220px;font-family:\'Courier New\',monospace" placeholder="' + LOT + '" value="' + esc(S.histLot) + '"></label>' + filt + '<button type="button" class="btn ghost sm" ' + (anyF ? '' : 'disabled') + ' ' + A(function () { set({ histDate: '', histLot: '', histSup: '', histProd: '', histType: '', histOpen: null }); }) + '>' + esc(t.showAll) + '</button><span style="color:#5B636B;font-size:15px">' + list.length + ' / ' + S.hist.length + '</span><span style="flex:1"></span>' + copyBtn(t, tp, toCsv([RECV_H.concat(EXTRA_H)].concat(allRecv)), 'all-recv').replace(esc(t.copy), esc(t.exportAll)) + '</div>');
   var open = S.hist.filter(function (h) { return h.id === S.histOpen; })[0];
   if (open) {
     var key = 'h-' + open.id, tabs = tabsOf(open), ti = Math.min(S.recTab[key] || 0, tabs.length - 1), onShip = tabs[ti] && tabs[ti].n === 'tabShip' && open.ship;
@@ -2034,7 +2121,7 @@ function histView(t, tp) {
   H.push('<section class="card" style="padding:0;overflow-x:auto"><div style="min-width:980px">');
   var cols = 'grid-template-columns:1.1fr 1.2fr 1.8fr 1.3fr 1.1fr 1.1fr 1.2fr .6fr';
   H.push('<div class="crow head" style="' + cols + '">' + [t.colCase, t.typeL, t.colSummary, t.histLot, t.colCreated, t.colCompleted, t.colSigner, ''].map(function (h) { return '<span>' + esc(h) + '</span>'; }).join('') + '</div>');
-  if (!list.length) H.push('<div style="padding:24px;color:#6B737B;font-size:16px">' + esc(t.noRecords) + '</div>');
+  if (!list.length) H.push('<div style="padding:24px;color:#6B737B;font-size:16px">' + esc(anyF && !S.histDate ? t.noMatch : t.noRecords) + '</div>');
   list.forEach(function (h) {
     H.push('<div class="crow ' + (h.id === S.histOpen ? 'sel' : '') + '" style="' + cols + '"><strong>' + esc(h.id) + '</strong>' + typeChips(t, h) + '<span style="font-size:14px">' + esc(h.supplier + ' · ' + h.products) + '</span><span style="font-size:13px;font-family:\'Courier New\',monospace">' + esc(h.lots || '') + '</span><span style="font-size:14px">' + stamp(h.created) + '</span><span style="font-size:14px">' + stamp(h.completed) + '</span><span>' + esc(signerOf(h)) + '</span><span><button type="button" class="btn ghost sm" ' + A(function () { set({ histOpen: h.id }); window.scrollTo(0, 0); }) + '>' + esc(t.viewBtn) + '</button></span></div>');
   });
@@ -2167,3 +2254,29 @@ function shipIssues() {
 }
 var _signReady15 = signReady;
 signReady = function () { _signReady15(); var b = document.getElementById('signBtn'); if (b && S.view === 'ship' && shipIssues().length) b.disabled = true; };
+
+// manual baseline from the validation report (Evaluation 1: five team members timed the same tasks by hand)
+add({
+  mBaseT: ['Same receiving work done by hand', '人工完成同樣的收貨工作', 'El mismo trabajo de recepción a mano'],
+  mBaseTV: ['28.6 min', '28.6 分鐘', '28,6 min'],
+  timedTeam: ['Timed by 5 testers · validation report', '5 位測試者實測 · 驗證報告', 'Medido por 5 evaluadores · informe de validación'],
+  mBaseSub: ['Full cycle (receiving + FDA spreadsheet + recall list): 161.8 min by hand.', '完整流程（收貨 + FDA 試算表 + 召回名單）：人工 161.8 分鐘。', 'Ciclo completo (recepción + hoja FDA + lista de retiro): 161,8 min a mano.'],
+  vTime: ['Same receiving work with TraceReady', '用 TraceReady 完成同樣的收貨工作', 'El mismo trabajo de recepción con TraceReady'],
+  vTimeV: ['4.6 min', '4.6 分鐘', '4,6 min'],
+  vEst: ['Estimated review-and-sign time · validation report', '估計的審核與簽名時間 · 驗證報告', 'Tiempo estimado de revisión y firma · informe de validación'],
+  vTimeSub: ['Full cycle: 8.44 min vs 161.8 min by hand, 94.8% less (153.4 min saved per delivery).', '完整流程：8.44 分鐘，人工 161.8 分鐘，少了 94.8%（每批貨省下 153.4 分鐘）。', 'Ciclo completo: 8,44 min frente a 161,8 min a mano, 94,8 % menos (153,4 min ahorrados por entrega).'],
+  vCaught: ['Planted problems caught (dirty-data test)', '抓到的預埋問題（髒資料測試）', 'Problemas sembrados detectados (prueba con datos sucios)'],
+  vCaughtV: ['9 / 10', '9 / 10', '9 / 10'],
+  vMeas: ['Measured · 10 test packets', '實測 · 10 份測試資料', 'Medido · 10 paquetes de prueba'],
+  vCaughtSub: ['On the same 5 packets: testers by hand caught 3 of 5, TraceReady 4 of 5. Missed: product and lot swapped on a receipt (P10).', '同樣 5 份資料：測試者人工抓到 3 份，TraceReady 抓到 4 份。漏掉的是收據上產品與批號對調（P10）。', 'En los mismos 5 paquetes: a mano 3 de 5, TraceReady 4 de 5. No detectado: producto y lote intercambiados en un recibo (P10).']
+});
+addTip({
+  vTime: ['Average estimated time for the five testers to review what TraceReady read, resolve the flagged problems and sign (task A in the validation report). Not timed.', '五位測試者在 TraceReady 中審核讀取結果、處理標記問題並簽名的平均估計時間（驗證報告任務 A），非實測。', 'Tiempo medio estimado para revisar lo que leyó TraceReady, resolver los problemas y firmar (tarea A del informe). No medido.'],
+  vEst: ['Estimated per tester, not timed. TraceReady\'s own processing (building the FDA spreadsheet) was measured at about 1 millisecond.', '每位測試者估計，非實測。TraceReady 本身產生 FDA 試算表的處理時間實測約 1 毫秒。', 'Estimado por evaluador, no medido. El procesamiento propio de TraceReady (hoja FDA) se midió en ~1 ms.'],
+  vCaught: ['Ten document packets, each with a planted problem (missing lot, quantity conflict, wrong lot, over-shipping, and more), run through the same rules that block signing.', '十份文件資料，各埋入一個問題（缺批號、數量不符、批號錯誤、超量出貨等），用阻止簽名的同一套規則檢查。', 'Diez paquetes con un problema sembrado cada uno, revisados con las mismas reglas que bloquean la firma.'],
+  vMeas: ['Automated and repeatable: evidence/tests/dirty_data/run_dirty_data_test.py.', '自動化、可重複執行：evidence/tests/dirty_data/run_dirty_data_test.py。', 'Automatizado y repetible: evidence/tests/dirty_data/run_dirty_data_test.py.'],
+  baseT: ['Average time five team members took to build this receiving record by hand from the paper documents (task A in the validation report; range 23 to 33 min).', '五位組員用紙本文件手動建立這份收貨紀錄的平均時間（驗證報告任務 A；23 到 33 分鐘）。', 'Tiempo medio que cinco miembros tardaron en crear este registro a mano con los documentos en papel (tarea A del informe; 23 a 33 min).'],
+  timedTeam: ['Manual times were timed. TraceReady times are estimated review-and-sign times. Testers were first-time users, not distributor staff.', '人工時間為實測；TraceReady 時間為估計的審核與簽名時間。測試者是第一次操作的組員，不是經銷商員工。', 'Los tiempos manuales se midieron; los de TraceReady son estimados. Los evaluadores eran usuarios nuevos, no personal de distribuidores.']
+});
+
+['baseT', 'timedTeam', 'vTime', 'vEst', 'vCaught', 'vMeas'].forEach(function (k) { TIP[k].forEach(function (s) { TIP_OK[s] = 1; }); });

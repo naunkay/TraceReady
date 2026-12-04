@@ -92,3 +92,8 @@ details summary{list-style:revert}
 .demo{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px dashed #9AA1A8;border-radius:12px;padding:14px 16px;background:#FAFAF8}
 .inp{width:100%;min-height:44px;border:1px solid #C9CEC9;border-radius:10px;padding:0 12px;font-size:16px;font-family:inherit;background:#fff;color:#1B2128}
 .inp:focus{outline:2px solid #1F6F5C;outline-offset:1px}
+.dropz{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:2px dashed #A9C9BC;border-radius:12px;padding:28px 20px;background:#F7FAF8;cursor:pointer;text-align:center}
+.dropz:hover,.dropz.over{border-color:#1F6F5C;background:#EAF3EF}
+.dropz:focus-within{outline:3px solid #1F6F5C;outline-offset:2px}
+.spin{width:18px;height:18px;border:3px solid #CFE3DA;border-top-color:#1F6F5C;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}

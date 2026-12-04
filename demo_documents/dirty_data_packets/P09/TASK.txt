@@ -1,0 +1,8 @@
+Packet P09 – Receiving
+======================
+
+You are receiving Rio Claro Growers PO-4486 at Green Valley Produce (two pallets of cucumbers).
+Using the documents in this folder, build the receiving record: for each product line, the lot code (TLC), quantity,
+product, source, receive date and reference document number. Sign only if the record is complete and correct.
+
+Write down: the time you started and finished, and anything that stops you from signing.

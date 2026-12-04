@@ -1,0 +1,7 @@
+Packet P06 – Supplier reply
+===========================
+
+The slicer cucumbers on PO-4486 arrived without a usable lot code (see the receiving documents). Green Valley asked the supplier for it,
+and the supplier's reply is in this folder. Decide whether the lot code they gave can be applied to the slicer line, and record it.
+
+Write down: the time you started and finished, and anything that stops you from signing.

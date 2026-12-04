@@ -5,17 +5,19 @@
 Uses only the Python standard library (3.8+): nothing to install.
 Serves the web page from frontend/, the documents from data/, and the JSON API under /api/.
 """
-import json, mimetypes, os, sys, threading, webbrowser
+import json, mimetypes, os, re, sys, threading, uuid, webbrowser
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs, unquote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import checks, fda, mailbox, store  # noqa: E402
+import checks, fda, mailbox, reader, store  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FRONTEND = os.path.join(ROOT, 'frontend')
 DOCS = os.path.join(ROOT, 'data', 'documents')
 PORT = int(os.environ.get('PORT', '8000'))
+UPLOADS = os.path.join(store.RUNTIME, 'uploads')
+MAX_UPLOAD = 30 * 1024 * 1024  # bytes per file
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -23,7 +25,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().__init__(*a, directory=FRONTEND, **kw)
 
     def log_message(self, fmt, *args):
-        if '/api/' in (args[0] if args else '') and os.environ.get('QUIET') != '1':
+        if '/api/' in str(args[0] if args else '') and os.environ.get('QUIET') != '1':
             sys.stderr.write('  %s\n' % (args[0],))
 
     # ---------- helpers
@@ -79,6 +81,12 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json({'ok': True})
             if p == '/api/inbox/poll':
                 return self.send_json({'imported': store.poll_inbox(self.body()['until'])})
+            if p == '/api/uploads':
+                return self.save_upload()
+            if p == '/api/read':
+                return self.read_uploads(self.body().get('ids') or [])
+        except reader.ReaderError as e:
+            return self.send_json({'error': str(e)}, 400)
         except Exception as e:
             return self.send_json({'error': str(e)}, 500)
         self.send_json({'error': 'not found'}, 404)
@@ -86,6 +94,10 @@ class Handler(SimpleHTTPRequestHandler):
     def api_get(self, p, q):
         if p == '/health':
             return self.send_json({'ok': True, 'clock': store.rows("SELECT value FROM demo_state WHERE key = 'clock'")[0]['value']})
+        if p == '/read/status':
+            return self.send_json(reader.status())
+        if p.startswith('/uploads/'):
+            return self.serve_file(os.path.join(UPLOADS, os.path.basename(p)))
         if p == '/bootstrap':
             return self.send_json(store.bootstrap())
         if p == '/cases':
@@ -178,6 +190,39 @@ class Handler(SimpleHTTPRequestHandler):
         finally:
             db.close()
         return out
+
+    # ---------- real documents uploaded from the page
+    def save_upload(self):
+        n = int(self.headers.get('Content-Length') or 0)
+        if n <= 0:
+            return self.send_json({'error': 'empty file'}, 400)
+        if n > MAX_UPLOAD:
+            return self.send_json({'error': 'File is larger than %d MB.' % (MAX_UPLOAD // 1048576)}, 413)
+        name = unquote(self.headers.get('X-File-Name') or 'document')
+        ctype = (self.headers.get('Content-Type') or '').split(';')[0].strip().lower() or mimetypes.guess_type(name)[0] or 'application/octet-stream'
+        safe = re.sub(r'[^A-Za-z0-9._-]+', '_', os.path.basename(name))[-80:] or 'document'
+        fid = uuid.uuid4().hex[:12] + '_' + safe
+        os.makedirs(UPLOADS, exist_ok=True)
+        data = self.rfile.read(n)
+        with open(os.path.join(UPLOADS, fid), 'wb') as f:
+            f.write(data)
+        with open(os.path.join(UPLOADS, fid + '.json'), 'w') as f:
+            json.dump({'name': name, 'type': ctype}, f)
+        return self.send_json({'id': fid, 'name': name, 'type': ctype, 'size': n, 'url': '/api/uploads/' + fid})
+
+    def read_uploads(self, ids):
+        if not ids:
+            return self.send_json({'error': 'no files'}, 400)
+        files = []
+        for fid in ids:
+            fid = os.path.basename(fid)
+            path = os.path.join(UPLOADS, fid)
+            if not os.path.isfile(path):
+                return self.send_json({'error': 'file not found: %s' % fid}, 404)
+            with open(path + '.json') as f:
+                meta = json.load(f)
+            files.append((meta['name'], meta['type'], path))
+        return self.send_json(reader.read(files))
 
     def serve_file(self, path):
         path = os.path.realpath(path)

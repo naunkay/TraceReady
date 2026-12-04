@@ -61,7 +61,8 @@ def reset():
         hist = seed('history.json')['records']
         _write_records(db, [{'id': h['id'], 'type': h['type'], 'supplier': h['supplier'], 'products': h['products'], 'lots': h['lots'],
                              'owner': h['owner'], 'signer': h['signer'], 'created': untime(h['created']), 'completed': untime(h['completed']),
-                             'receiving': [r[:36] for r in h['tabs'][0]['rows']], 'shipping': []} for h in hist])
+                             'receiving': [r[:36] for r in h['tabs'][0]['rows']] if h['type'] == 'recv' else [],
+                             'shipping': _seed_ship_rows(h, loc), 'shipCase': (h.get('ship') or {}).get('id')} for h in hist])
         for cid, c in seed('open_cases.json')['cases'].items():
             db.execute('INSERT INTO cases (id, kind, status, owner, created_at, updated_at) VALUES (?,?,?,?,?,?)',
                        (cid, 'receiving', 'new_update' if c.get('unread') else 'pending', c['owner'], untime(c['created']), untime(c['lastUpdate'])))
@@ -71,15 +72,31 @@ def reset():
         db.close()
 
 
+def _seed_ship_rows(h, our):
+    """FDA shipping rows for the shipments of a past receiving case in history.json (same columns the web page builds)."""
+    desc, src, out = seed('product_descriptions.json'), h.get('src') or {}, []
+    L = lambda l: [l.get('name', ''), l.get('phone', ''), l.get('street', ''), l.get('city', ''), l.get('state', ''), l.get('zip', ''), l.get('country', '')]
+    for lot, ships in (h.get('shipments') or {}).items():
+        p = (h.get('lotProd') or {}).get(lot, '')
+        d = desc.get(p, ['', '', '', ''])
+        for o in ships:
+            out.append([lot, o['q'], 'CS', p, '', d[0], d[1], d[2], d[3]] + L(o['loc']) + L(our) + ['%s/%s/%s' % (o['d'][5:7], o['d'][8:10], o['d'][:4])] + L(src) + ['', 'Invoice', o['inv'], '', ''])
+    return out
+
+
 def bootstrap():
     """Everything the web page needs to start the story."""
-    previews = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(DATA, 'documents', 'previews', '*.svg')))
+    # one picture per key; a realistic .jpg/.png (from data/tools/generate_realistic_receipts.py) wins over the drawn .svg
+    previews = {}
+    for ext in ('svg', 'png', 'jpg'):
+        for p in glob.glob(os.path.join(DATA, 'documents', 'previews', '*.' + ext)):
+            previews[os.path.splitext(os.path.basename(p))[0]] = os.path.basename(p)
     return {
         'company': seed('company.json'), 'receiving': seed('receiving_shipment.json'), 'customers': seed('customers.json'),
         'shipments': seed('shipments.json')['shipments'], 'history': seed('history.json')['records'],
         'openCases': seed('open_cases.json')['cases'], 'timeline': seed('timeline.json'),
         'productDescriptions': seed('product_descriptions.json'),
-        'images': {k: '/files/previews/%s.svg' % k for k in previews},
+        'images': {k: '/files/previews/' + f for k, f in sorted(previews.items())},
     }
 
 

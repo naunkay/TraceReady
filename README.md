@@ -60,6 +60,40 @@ The browser opens **http://localhost:8000** by itself. Stop the server with `Ctr
 - You can also double-click `frontend/index.html` to run the same story without the server; in that mode nothing is saved to the database.
 - If port 8000 is busy: `PORT=8010 python3 backend/app.py`.
 
+### Optional: read your own documents with Claude
+
+The sample shipment needs nothing more. To upload **your own** supplier documents and have Claude read them, the server needs the Anthropic SDK and an API key. Ask the team lead for the key; it is never stored in this repository.
+
+1. Install the SDK once:
+
+   ```bash
+   pip install anthropic
+   ```
+
+2. Start the server with the key.
+
+   **macOS / Linux** (Terminal):
+
+   ```bash
+   export ANTHROPIC_API_KEY="paste-the-key-here"
+   python3 backend/app.py
+   ```
+
+   **Windows** (PowerShell):
+
+   ```powershell
+   $env:ANTHROPIC_API_KEY = "paste-the-key-here"
+   python backend/app.py
+   ```
+
+   The key lasts until you close that terminal window. Set it again each time you open a new one.
+
+3. In Step 1 of the app, add your files under **Upload your documents** and press **Read with AI**. If a yellow box says **"AI reading is not set up. No API key…"**, the server was started without the key: stop it with `Ctrl + C` and repeat step 2 in the same window.
+
+Keep the key private: do not paste it into the code, a commit, a screenshot or a group chat. Each read costs a few cents and takes about 10–15 seconds.
+
+If reading fails with a connection error mentioning `process()`, update one library: `pip install --upgrade brotli`.
+
 ## 5. Walk through the story (about 5 minutes)
 
 The story follows one delivery of cucumbers from **Rio Claro Growers** to **Green Valley Produce** (our distributor) in Oakland, CA. Emails arrive on their own: a small notice appears at the bottom right with a **Go there →** button. While you wait, the story clock jumps ahead (3–5 seconds = hours or days in the story).
