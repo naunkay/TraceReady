@@ -923,11 +923,7 @@ function step5(t, tp, li, c) {
   var fl = finalLines(c), ps = probsOf(c);
   H.push('<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start"><section class="card" style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:14px"><div style="display:none;align-items:center"><h2 style="margin:0;font-size:20px">' + esc(t.fileTitle) + '</h2>' + q(tp.file) + '</div>');
   H.push(recSheet(t, tp, S.hist.filter(function (h) { return h.id === c.id; })[0], 'c-' + c.id) + '</section>');
-  H.push('<section class="card" style="flex:1 1 400px;display:flex;flex-direction:column;gap:16px"><h2 style="margin:0;font-size:20px">' + esc(t.valueTitle) + '</h2>');
-  [[t.vTime, tp.vTime, t.vTimeV, t.vEst, 'assu', tp.vEst, t.vTimeSub], [t.vCaught, tp.vCaught, t.vCaughtV, t.vMeas, 'meas', tp.vMeas, t.vCaughtSub], [t.mBaseT, tp.baseT, t.mBaseTV, t.timedTeam, 'upd', tp.timedTeam, t.mBaseSub]].forEach(function (m) {
-    H.push('<div style="display:flex;flex-direction:column;gap:6px;padding-top:12px;border-top:1px solid #EEF0EC"><div style="font-size:15px;color:#3B4550;display:flex;align-items:center">' + esc(m[0]) + q(m[1], 'rt') + '</div><div style="font-size:28px;font-weight:700">' + esc(m[2]) + '</div><div style="display:flex;align-items:center"><span class="chip ' + m[4] + '">' + esc(m[3]) + '</span>' + q(m[5], 'rt') + '</div>' + (m[6] ? '<div style="font-size:14px;color:#4A535C;line-height:1.45">' + esc(m[6]) + '</div>' : '') + '</div>');
-  });
-  H.push('</section></div>');
+  H.push('</div>');
   if (false) H.push('<div style="font-size:16px;color:#4A535C">' + esc(S.lang === 'zh' ? '想看 FDA 調閱紀錄？按「新增案件」選 S3。' : (S.lang === 'es' ? '¿Quieres ver una solicitud de la FDA? Crea un nuevo caso y elige S3.' : 'Want to see an FDA request? Start a new case and pick S3.')) + '</div>');
   H.push('<div style="display:flex;justify-content:flex-end;gap:12px;align-items:center;flex-wrap:wrap"><span style="display:inline-flex;align-items:center"><button type="button" class="btn ghost" ' + A(function () { set({ view: 'history', histOpen: c.id, histDate: '' }); }) + '>' + esc(t.navHist) + '</button>' + q(tp.navHist, 'rt') + '</span><span style="display:inline-flex;align-items:center"><button type="button" class="btn" ' + A(startNew) + '>+ ' + esc(t.newCase) + '</button>' + q(tp.newCase, 'rt') + '</span></div>');
   return H.join('');

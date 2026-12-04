@@ -81,7 +81,7 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status)); return j; }); })
       .then(function (rec) {
         R.reading = false;
-        if (!rec.lines || !rec.lines.length) { R.err = L().upNoLines; render0(); return; }
+        if (!rec.lines || !rec.lines.length) { R.err = L().upNoLines + (rec.notes ? ' Claude: ' + rec.notes : ''); render0(); return; }
         var key = 'u' + c.id;
         SC[key] = scenarioFrom(rec, ok);
         c.scen = key; c.open = key;
@@ -247,6 +247,248 @@
     var at = html.indexOf(mark);
     return H.length && at > 0 ? html.slice(0, at) + H.join('') + html.slice(at) : html;
   };
+
+  // ---------- Step 4: one supplier request for all missing lot codes ----------
+  // A case comes from one supplier, so when several lines have no lot code they go out in ONE email,
+  // the supplier answers in one thread, and the lot codes can be applied together after a person checks them.
+  add({
+    grpT: ['Lot codes not found for {n} products', '{n} 個品項找不到批號', 'No se encontró el lote de {n} productos'],
+    grpSub: ['These lines have no readable lot code on the documents. They are all from {supplier}, so one request asks for every lot code.', '這些品項在文件上都沒有可辨識的批號。它們都來自 {supplier}，所以一封信一次請對方提供全部批號。', 'Estas líneas no tienen un lote legible en los documentos. Todas son de {supplier}, así que una sola solicitud pide todos los lotes.'],
+    grpSubj: ['Lot codes needed: {n} products{ref}', '請提供批號：{n} 個品項{ref}', 'Se necesitan lotes: {n} productos{ref}'],
+    grpReq: ['Hello {supplier} team,\nWe received these products from you without a readable lot code{ref}:\n{list}\nPlease reply with the lot code for each line and a photo of the case labels.\nThank you,\nGreen Valley Produce', '您好 {supplier} 團隊：\n我們收到的以下品項沒有可辨識的批號{ref}：\n{list}\n請回覆每一項的批號，並附上箱子標籤的照片。\n謝謝，\nGreen Valley Produce', 'Hola equipo de {supplier}:\nRecibimos estos productos sin código de lote legible{ref}:\n{list}\nPor favor respondan con el lote de cada línea y una foto de las etiquetas.\nGracias,\nGreen Valley Produce'],
+    grpFollow: ['Hello again,\nWe still need the lot codes for these products{ref}:\n{list}\nWe cannot complete this record until we receive them.\nThank you,\nGreen Valley Produce', '您好：\n我們仍需要以下品項的批號{ref}：\n{list}\n收到之前這筆紀錄無法完成。\n謝謝，\nGreen Valley Produce', 'Hola de nuevo:\nTodavía necesitamos los lotes de estos productos{ref}:\n{list}\nNo podemos completar el registro hasta recibirlos.\nGracias,\nGreen Valley Produce'],
+    grpNoLot: ['We are checking with our packhouse and will send the lot codes for all {n} products soon.', '我們正在跟包裝廠確認，很快會提供全部 {n} 個品項的批號。', 'Estamos consultando con el empacador y pronto enviaremos los lotes de los {n} productos.'],
+    grpLot: ['Here are the lot codes:\n{list}\nLabel photos attached.', '以下是批號：\n{list}\n附上標籤照片。', 'Aquí están los lotes:\n{list}\nAdjuntamos fotos de las etiquetas.'],
+    grpManual: ['Lot codes received from the supplier:\n{list}', '收到供應商提供的批號：\n{list}', 'Lotes recibidos del proveedor:\n{list}'],
+    grpInT: ['Lot codes the supplier sent', '供應商提供的批號', 'Lotes enviados por el proveedor'],
+    grpInBtn: ['Use these lot codes', '使用這些批號', 'Usar estos lotes'],
+    grpApply: ['Lot codes received for {n} products', '已收到 {n} 個品項的批號', 'Lotes recibidos para {n} productos'],
+    grpApplySub: ['Check each lot code against the supplier\'s email and label photos, then apply them together.', '請對照供應商的信和標籤照片逐一核對批號，再一次套用。', 'Revisa cada lote con el correo y las fotos del proveedor y luego aplícalos juntos.'],
+    grpApplyBtn: ['Verify and apply all {n} lot codes', '確認並套用全部 {n} 個批號', 'Verificar y aplicar los {n} lotes'],
+    grpDone: ['Lot codes applied for {n} products', '已套用 {n} 個品項的批號', 'Lotes aplicados para {n} productos'],
+    a_send3: ['Sent one lot code request for {n} products', '寄出一封補件信，請供應商提供 {n} 個品項的批號', 'Envió una solicitud de lotes para {n} productos'],
+    a_follow3: ['Sent follow-up for {n} lot codes', '寄出 {n} 個批號的追蹤信', 'Envió seguimiento de {n} lotes'],
+    a_gotlot3: ['Replied with lot codes for {n} products', '回覆 {n} 個品項的批號', 'Respondió con los lotes de {n} productos'],
+    a_lot3: ['Verified and applied {n} lot codes', '確認並套用 {n} 個批號', 'Verificó y aplicó {n} lotes']
+  });
+  var GS = { open: 1, draft: 1, waiting: 1, update: 1 };
+  function missAll(c) { return probsOf(c).filter(function (p) { return p.kind === 'miss'; }); }
+  function grpOf(c) {
+    var ms = missAll(c); if (ms.length < 2) return null;
+    var g = ms.filter(function (p) { return GS[lotOf(c, p.id).stage]; });
+    return g.length ? g : null;
+  }
+  function readyOf(c) { return missAll(c).filter(function (p) { return lotOf(c, p.id).stage === 'gotlot' && !lotProblem(c, p.ln); }); }
+  function grpState(c) { return c.lotGrp || (c.lotGrp = { thread: [] }); }
+  function grpVars(c, g, withLot) {
+    var sc = SC[c.scen], ref = sc.po || sc.inv || '';
+    return { n: g.length, supplier: sc.supplier, ref: ref ? ' (' + ref + ')' : '',
+             list: g.map(function (p) { return '- ' + p.ln.p + ': ' + (withLot ? p.ln.realLot : p.ln.qp + ' ' + (p.ln.unit || 'CS')); }).join('\n') };
+  }
+  function uniqLot(c, lot) {
+    var used = SC[c.scen].lines.map(function (l) { return l.realLot || l.lot; });
+    var m = /^(.*-)(\d{2})$/.exec(lot), base = m ? m[1] : lot + '-', n = m ? +m[2] : 0;
+    while (used.indexOf(lot) >= 0) { n++; lot = base + (n < 10 ? '0' : '') + n; }
+    return lot;
+  }
+  function gotLots(c, g, kind, filled) {   // the supplier's answer, for every product in g that has a lot now
+    var now = nowG(), got = g.filter(function (p) { return filled ? filled[p.id] : true; });
+    got.forEach(function (p) { var l = lotOf(c, p.id); if (filled) p.ln.realLot = filled[p.id]; l.replies++; l.stage = 'gotlot'; });
+    grpState(c).thread.push({ from: 'sup', kind: kind, ts: now, v: grpVars(c, got, true) });
+    c.audit.push({ ts: now, who: SC[c.scen].supplier, k: 'a_gotlot3', o: { n: got.length } }); c.lastUpdate = now;
+  }
+
+  function threadHtml(t, tp, c) {
+    var sc = SC[c.scen], G = grpState(c), H = [];
+    if (!G.thread.length) return '';
+    H.push('<div style="display:flex;align-items:center;font-size:16px;font-weight:700">' + esc(t.threadL) + q(tp.thread) + '</div><div style="display:flex;flex-direction:column;gap:10px">');
+    G.thread.forEach(function (m) {
+      var us = m.from === 'us';
+      H.push('<div class="mail" style="' + (us ? '' : 'background:#EAF3EF;border-color:#A9D3C1;') + 'margin-' + (us ? 'left' : 'right') + ':40px"><div style="font-size:13px;color:#5B636B;margin-bottom:4px">' + esc((us ? 'Green Valley Produce → ' + sc.supplier : sc.supplier + ' → Green Valley Produce') + ' · ' + stamp(m.ts)) + '</div>' + esc(fmt(t[m.kind], m.v)) + '</div>');
+    });
+    H.push('</div>');
+    return H.join('');
+  }
+  function grpCard(t, tp, c, g) {
+    var sc = SC[c.scen], st = lotOf(c, g[0].id).stage, G = grpState(c), v = grpVars(c, g), H = [];
+    function setAll(s) { g.forEach(function (p) { lotOf(c, p.id).stage = s; }); }
+    H.push('<div class="card" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="chip miss">' + esc(t.missing) + '</span><span style="font-size:19px;font-weight:700">' + esc(fmt(t.grpT, v)) + '</span></div>');
+    H.push('<div style="font-size:16px;color:#3B4550">' + esc(fmt(t.grpSub, v)) + '</div>');
+    H.push('<ul style="margin:0;padding-left:22px;font-size:16px;line-height:1.6;columns:2 220px;column-gap:28px">' + g.map(function (p) { return '<li>' + esc(p.ln.p) + ' <span style="color:#5B636B">· ' + esc(p.ln.qp + ' ' + (p.ln.unit || 'CS')) + '</span></li>'; }).join('') + '</ul>');
+    if (st === 'open') H.push('<div style="display:flex;align-items:center"><button type="button" class="btn" ' + A(function () { setAll('draft'); render0(); }) + '>' + esc(t.draftReq) + '</button>' + q(tp.draft) + '</div>');
+    if (st === 'draft') {
+      var subj = fmt(t.grpSubj, v), body = fmt(t.grpReq, v);
+      var mt = 'mailto:' + encodeURIComponent(sc.email || '') + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+      H.push('<div class="mail"><strong>' + esc(t.emailTo) + ':</strong> ' + esc(sc.email || '—') + '\n<strong>' + esc(t.emailSubj) + ':</strong> ' + esc(subj) + '\n\n' + esc(body) + '</div>');
+      H.push('<div style="display:flex;align-items:center;flex-wrap:wrap"><button type="button" class="btn" data-mailto="' + esc(mt) + '" ' + A(function () {
+        var now = nowG(); setAll('waiting'); G.thread.push({ from: 'us', kind: 'grpReq', ts: now, v: v });
+        c.lastUpdate = now; log(c, c.owner, 'a_send3', { n: g.length }); render0();
+      }) + '>' + esc(t.sendReq) + '</button>' + q(tp.send) + '<span style="margin-left:10px;font-size:14px;color:#5B636B">' + esc(t.mailHint) + '</span></div>');
+    }
+    H.push(threadHtml(t, tp, c));
+    var leave = '<span style="display:inline-flex;align-items:center"><button type="button" class="btn' + (st === 'update' ? ' ghost' : '') + '" ' + A(function () { set({ view: 'cases' }); }) + '>' + esc(t.saveLeave) + '</button>' + q(tp.saveLeave) + '</span>';
+    if (st === 'waiting') {
+      H.push('<div style="display:flex;align-items:center;gap:10px;background:#FEF3C7;border-radius:10px;padding:12px 14px;font-size:15px;color:#7A3E06">' + esc(t.waiting) + '</div>');
+      H.push('<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' + leave + '</div>');
+    }
+    if (st === 'update') {
+      H.push('<div style="font-size:15px;color:#7A3E06;background:#FEF3C7;border-radius:10px;padding:12px 14px">' + esc(t.stillOpen) + '</div>');
+      H.push('<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span style="display:inline-flex;align-items:center"><button type="button" class="btn" ' + A(function () {
+        var now = nowG(); setAll('waiting'); G.thread.push({ from: 'us', kind: 'grpFollow', ts: now, v: v });
+        c.lastUpdate = now; log(c, c.owner, 'a_follow3', { n: g.length }); render0();
+      }) + '>' + esc(t.sendFollow) + '</button>' + q(tp.follow) + '</span>' + leave + '</div>');
+    }
+    if ((st === 'waiting' || st === 'update') && mainCase() !== c) {   // outside the story: type in what the supplier sent
+      H.push('<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #E3E6E3;padding-top:14px"><div style="font-size:17px;font-weight:700">' + esc(t.grpInT) + '</div><div style="font-size:15px;color:#4A535C">' + esc(t.lotInSub) + '</div>');
+      g.forEach(function (p) {
+        H.push('<label style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><span style="flex:1 1 200px;font-size:16px">' + esc(p.ln.p) + '</span><input id="grpIn_' + p.id + '" type="text" autocomplete="off" placeholder="' + esc(p.ln.lot || 'ABC-1109-07') + '" style="flex:1 1 220px;min-height:44px;padding:0 12px;border:1px solid #C9CEC9;border-radius:10px;font-size:17px;font-family:\'Courier New\',monospace"></label>');
+      });
+      H.push('<div style="display:flex;justify-content:flex-end"><button type="button" class="btn" ' + A(function () {
+        var filled = {}, any = false;
+        g.forEach(function (p) { var el = document.getElementById('grpIn_' + p.id), x = el ? el.value.trim().toUpperCase() : ''; if (x) { filled[p.id] = x; any = true; } });
+        if (!any) return;
+        gotLots(c, g, 'grpManual', filled); render0();
+      }) + '>' + esc(t.grpInBtn) + '</button></div></div>');
+    }
+    H.push('</div>');
+    return H.join('');
+  }
+  function applyCard(t, tp, c, r, withThread) {
+    var v = { n: r.length };
+    return '<div class="card" style="display:flex;flex-direction:column;gap:12px;border-color:#75C69B;background:#F1FBF5"><div style="font-size:19px;font-weight:700">' + esc(fmt(t.grpApply, v)) + '</div><div style="font-size:15px;color:#3B4550">' + esc(t.grpApplySub) + '</div>' +
+      '<ul style="margin:0;padding-left:22px;font-size:16px;line-height:1.6;columns:2 240px;column-gap:28px">' + r.map(function (p) { return '<li>' + esc(p.ln.p) + ': <strong style="font-family:\'Courier New\',monospace">' + esc(p.ln.realLot) + '</strong></li>'; }).join('') + '</ul>' +
+      (withThread ? threadHtml(t, tp, c) : '') +
+      '<div style="display:flex;align-items:center"><button type="button" class="btn" ' + A(function () {
+        r.forEach(function (p) { lotOf(c, p.id).stage = 'applied'; }); c.lastUpdate = nowG(); log(c, c.owner, 'a_lot3', { n: r.length }); render0();
+      }) + '>' + esc(fmt(t.grpApplyBtn, v)) + '</button>' + q(tp.apply) + '</div></div>';
+  }
+  function doneCard(t, tp, c, d, withThread) {
+    return '<div class="card" style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="chip ok">' + esc(t.resolved) + '</span><span style="font-size:19px;font-weight:700">' + esc(fmt(t.grpDone, { n: d.length })) + '</span></div>' +
+      '<ul style="margin:0;padding-left:22px;font-size:16px;line-height:1.6;columns:2 240px;column-gap:28px">' + d.map(function (p) { return '<li>' + esc(p.ln.p) + ': <strong style="font-family:\'Courier New\',monospace">' + esc(p.ln.realLot) + '</strong></li>'; }).join('') + '</ul>' +
+      (withThread ? threadHtml(t, tp, c) : '') + '</div>';
+  }
+
+  var _step4g = step4;
+  step4 = function (t, tp, li, c) {
+    var ms = missAll(c), g = grpOf(c), r = readyOf(c), used = !!(c.lotGrp && c.lotGrp.thread.length);
+    if (ms.length < 2 || (!g && !used && r.length < 2)) return _step4g(t, tp, li, c);
+    var d = ms.filter(function (p) { return lotOf(c, p.id).stage === 'applied'; });
+    var hide = (g || []).concat(r, d), saved = {};
+    hide.forEach(function (p) { var l = lotOf(c, p.id); saved[p.id] = l.stage; l.stage = 'grp'; });  // these product cards show only their title...
+    c._grp = saved;
+    var html;
+    try { html = _step4g(t, tp, li, c); } finally { Object.keys(saved).forEach(function (id) { lotOf(c, id).stage = saved[id]; }); c._grp = null; }
+    hide.forEach(function (p) {   // ...and are replaced by the combined cards
+      var head = '<div class="card" style="display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span class="chip miss">' + esc(t.missing) + '</span><span style="font-size:19px;font-weight:700">' + esc(fmt(t.pMissT, { product: p.ln.p })) + '</span>';
+      html = html.replace(head + (saved[p.id] === 'applied' ? '<span class="chip ok">' + esc(t.resolved) + '</span>' : '') + '</div></div>', '');
+    });
+    var top = g ? grpCard(t, tp, c, g) : '';
+    if (r.length) top += applyCard(t, tp, c, r, !g);
+    if (d.length) top += doneCard(t, tp, c, d, !g && !r.length);
+    var mark = '<div style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">', at = html.indexOf(mark);
+    return at >= 0 ? html.slice(0, at + mark.length) + top + html.slice(at + mark.length) : top + html;
+  };
+  // while the cards are drawn, the counter and the audit trail's "Now" line must see the real stages
+  var _isResolvedG = isResolved;
+  isResolved = function (c, p) { return c._grp && c._grp[p.id] ? c._grp[p.id] === 'applied' : _isResolvedG(c, p); };
+  var _stageOfG = stageOf;
+  stageOf = function (c, t) {
+    if (!c._grp) return _stageOfG(c, t);
+    var tmp = {};
+    Object.keys(c._grp).forEach(function (id) { tmp[id] = lotOf(c, id).stage; lotOf(c, id).stage = c._grp[id]; });
+    try { return _stageOfG(c, t); } finally { Object.keys(tmp).forEach(function (id) { lotOf(c, id).stage = tmp[id]; }); }
+  };
+
+  // the demo supplier answers the combined request in one thread too
+  var e0ok = EVENTS[0].ok, e0run = EVENTS[0].run, e1ok = EVENTS[1].ok, e1run = EVENTS[1].run;
+  function mainGrp() { var c = mainCase(); return c && isReal(c) && grpOf(c) ? c : null; }
+  EVENTS[0].ok = function () { var c = mainGrp(); if (!c) return e0ok(); var l = lotOf(c, grpOf(c)[0].id); return l.stage === 'waiting' && l.replies === 0; };
+  EVENTS[0].run = function (ts) {
+    var c = mainGrp(); if (!c) return e0run(ts);
+    S.clock = ts; var g = grpOf(c), now = nowG();
+    g.forEach(function (p) { var l = lotOf(c, p.id); l.replies++; l.stage = 'update'; });
+    grpState(c).thread.push({ from: 'sup', kind: 'grpNoLot', ts: now, v: grpVars(c, g) });
+    c.audit.push({ ts: now, who: SC[c.scen].supplier, k: 'a_nolot', o: null }); c.lastUpdate = now; c.unread = true;
+  };
+  EVENTS[1].ok = function () { var c = mainGrp(); if (!c) return e1ok(); var l = lotOf(c, grpOf(c)[0].id); return l.stage === 'waiting' && l.replies >= 1; };
+  EVENTS[1].run = function (ts) {
+    var c = mainGrp(); if (!c) return e1run(ts);
+    S.clock = ts; var g = grpOf(c);
+    g.forEach(function (p) { if (!p.ln.realLot) p.ln.realLot = uniqLot(c, demoLot(c, p.ln)); });
+    gotLots(c, g, 'grpLot'); c.unread = true;
+  };
+
+
+  // the story notices name the uploaded case's supplier, not Rio Claro
+  function evText() {
+    var c = mainCase(), sup = c && isReal(c) ? SC[c.scen].supplier : '';
+    if (!sup) return false;
+    T.evU0 = ['11/11 09:20 · ' + sup + ' replies: still checking', '11/11 09:20 · ' + sup + ' 回信：還在查', '11/11 09:20 · ' + sup + ' responde: aún revisando'];
+    T.evU1 = ['11/12 09:30 · ' + sup + ' sends the lot codes', '11/12 09:30 · ' + sup + ' 寄來批號', '11/12 09:30 · ' + sup + ' envía los códigos de lote'];
+    return true;
+  }
+  T.evU0 = T.ev1; T.evU1 = T.ev2;
+  [0, 1].forEach(function (i) {
+    var k0 = EVENTS[i].k, ok0 = EVENTS[i].ok;
+    Object.defineProperty(EVENTS[i], 'k', { configurable: true, get: function () { return evText() ? 'evU' + i : k0; } });
+    EVENTS[i].ok = function () { evText(); return ok0(); };
+  });
+
+  // ---------- demo replies for EVERY uploaded case ----------
+  // The story's two supplier events serve one case. Any other uploaded case gets its own demo answers:
+  // a few seconds after "Send request" the supplier says it is still checking; after the follow-up it sends the lot code(s).
+  add({
+    dmNoLot: ['{supplier} replies: still checking', '{supplier} 回信：還在查', '{supplier} responde: aún revisando'],
+    dmLot: ['{supplier} sends the lot code', '{supplier} 寄來批號', '{supplier} envía el código de lote']
+  });
+  var _mainCaseD = mainCase;
+  mainCase = function () {   // the story's replies go to the case that is actually waiting on its supplier
+    for (var k in S.cases) {
+      var c = S.cases[k];
+      if (!c.grouped || c.signed || !(c.scen === 's2' || isReal(c))) continue;
+      if (missAll(c).some(function (p) { return lotOf(c, p.id).stage === 'waiting'; })) return c;
+    }
+    return _mainCaseD();
+  };
+  function byStory(c, withLot) { return mainCase() === c && S.ev === (withLot ? 1 : 0); }   // the story's next event will answer this case
+  function demoToast(c, key) {
+    var t = L(), old = document.getElementById('demoToast'); if (old) old.remove();
+    var d = document.createElement('div'); d.id = 'demoToast'; d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:81;max-width:380px;background:#1B2128;color:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px';
+    d.innerHTML = '<div style="font-size:12px;color:#9FE3C6;font-weight:700;text-transform:uppercase;letter-spacing:.05em">' + esc(t.newL) + '</div><div style="font-size:15px">' + esc(fmt(t[key], { supplier: SC[c.scen].supplier })) + '</div><div><button type="button" class="btn sm" style="background:#fff;color:#1B2128;border-color:#fff;min-height:34px">' + esc(t.goThere) + '</button></div>';
+    d.querySelector('button').onclick = function () { d.remove(); openCase(c.id); };
+    document.body.appendChild(d);
+    setTimeout(function () { if (d.parentNode) d.remove(); }, 6500);
+  }
+  function demoAnswer(c, withLot) {
+    var ms = missAll(c).filter(function (p) { return lotOf(c, p.id).stage === 'waiting'; });
+    if (!ms.length) return;
+    S.clock = Math.max(S.clock || 0, nowG()) + (withLot ? 3 : 1) * 3600000;   // the supplier answers a little later in the story
+    var group = missAll(c).length >= 2, now = nowG();
+    if (withLot) ms.forEach(function (p) { if (!p.ln.realLot) p.ln.realLot = uniqLot(c, demoLot(c, p.ln)); });
+    if (group && withLot) gotLots(c, ms, 'grpLot');
+    else if (group) {
+      ms.forEach(function (p) { var l = lotOf(c, p.id); l.replies++; l.stage = 'update'; });
+      grpState(c).thread.push({ from: 'sup', kind: 'grpNoLot', ts: now, v: grpVars(c, ms) });
+      c.audit.push({ ts: now, who: SC[c.scen].supplier, k: 'a_nolot', o: null }); c.lastUpdate = now;
+    } else ms.forEach(function (p) { supplierReply(c, p.id, withLot); });
+    c.unread = !(S.view === 'flow' && S.cur === c.id);
+    render0(); demoToast(c, withLot ? 'dmLot' : 'dmNoLot');
+  }
+  var demoDue = {};
+  setInterval(function () {
+    for (var k in S.cases) {
+      var c = S.cases[k];
+      if (!isReal(c) || c.signed) { delete demoDue[k]; continue; }
+      var w = missAll(c).filter(function (p) { return lotOf(c, p.id).stage === 'waiting'; });
+      if (!w.length) { delete demoDue[k]; continue; }
+      var withLot = lotOf(c, w[0].id).replies >= 1;
+      if (byStory(c, withLot)) { delete demoDue[k]; continue; }
+      var key = k + (withLot ? ':lot' : ':no');
+      if (!demoDue[k] || demoDue[k].key !== key) demoDue[k] = { key: key, at: Date.now() + 4000 };
+      else if (Date.now() >= demoDue[k].at) { delete demoDue[k]; demoAnswer(c, withLot); }
+    }
+  }, 1000);
 
   render0();
 })();

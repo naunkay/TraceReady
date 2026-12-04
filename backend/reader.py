@@ -6,7 +6,7 @@ Claude API in one request; Claude returns the receiving record as JSON that foll
 Needs the Anthropic Python SDK (pip install anthropic) and an API key in ANTHROPIC_API_KEY.
 The rest of the app keeps working without them; only "Read with AI" is unavailable.
 """
-import base64, json, os
+import base64, json, os, re
 
 MODEL = os.environ.get('TRACEREADY_MODEL', 'claude-opus-5-5')
 IMAGE_TYPES = {'image/jpeg', 'image/png', 'image/gif', 'image/webp'}
@@ -46,17 +46,62 @@ Rules:
 - Use only what is printed or handwritten on the documents. Never guess or invent a value. Write "" when a text field is not on any document.
 - Dates as YYYY-MM-DD. ship_date is the ship / invoice date; receive_date is the date the shipment was received or signed for, if shown.
 - One entry in "lines" per product (one per lot when a product has several lots), in the order they appear on the invoice.
+- Record every product line printed or handwritten on any invoice, delivery ticket, packing slip or bill of lading in the files, even when the papers are scanned, handwritten, old, addressed to another customer, spread over several invoices, or bundled with other paperwork (a claim form, a letter, an envelope). Never leave "lines" empty because a document looks unrelated to this shipment: record its lines and say what looks wrong in "notes". Leave "lines" empty only when no file lists any product.
+- When there are several invoices, write all invoice numbers in "invoice" separated by ", ", and use the earliest date as ship_date.
 - "lot" is the traceability lot code for that line, from any document (invoice, packing slip or pallet label). If the lot code is missing everywhere, write "". If it is present but some characters are unreadable (smudged, cut off, blurry), copy what you can read and put "?" for each unreadable character, for example "RC-S?C-11?9-07". Do not fill in characters you cannot actually read.
 - qty_invoice is the quantity on the invoice; qty_packing_slip is the quantity on the packing slip (or the bill of lading if there is no packing slip). Use null when that document is missing or does not list the line. Do not copy one into the other.
 - unit as printed (for example CS for cases). gtin and pack_date come from pallet or case labels when shown.
 - packer is the farm or packhouse that packed the product (often on the pallet label); write "" if not shown.
-- "documents": for every file, say what it is: inv = invoice, pk = packing slip, bol = bill of lading, lbl = pallet or case label (or a photo of one), other = anything else.
+- "documents": for every file, say what it is: inv = invoice, pk = packing slip, bol = bill of lading, lbl = pallet or case label (or a photo of one), other = anything else. A file of several pages that contains an invoice is inv.
 - "notes": one or two short sentences about anything a receiving clerk should double-check (illegible fields, documents that disagree, a file that does not belong to this shipment). Write "" if nothing.
 """
 
 
 class ReaderError(Exception):
     """A problem the person can fix (no key, unsupported file); the message is shown on screen."""
+
+MAX_PDF_PAGES = 100                  # Claude API limit per PDF
+MAX_REQUEST_BYTES = 30 * 1024 * 1024  # files after base64 encoding; the API limit is 32 MB per request
+
+
+def pdf_pages(path):
+    """Page count of a PDF, or None if it cannot be told. Uses PyMuPDF or pypdf if installed, else a byte scan."""
+    try:
+        import pymupdf
+        with pymupdf.open(path) as d:
+            return len(d)
+    except Exception:
+        pass
+    try:
+        import pypdf
+        return len(pypdf.PdfReader(path).pages)
+    except Exception:
+        pass
+    with open(path, 'rb') as f:
+        raw = f.read()
+    counts = [int(n) for n in re.findall(rb'/Type\s*/Pages\b[^>]*?/Count\s+(\d+)', raw)]
+    counts += [int(n) for n in re.findall(rb'/Count\s+(\d+)[^>]*?/Type\s*/Pages\b', raw)]
+    return max(counts) if counts else None
+
+
+def check_files(files):
+    """Stop before calling the API when a file is too long or the upload is too big, with a message the person can act on."""
+    total = 0
+    for name, ctype, path in files:
+        if ctype not in SUPPORTED:
+            raise ReaderError('%s: only PDF, JPG, PNG, GIF and WebP files can be read. Convert it (for example HEIC photos to JPG) and upload again.' % name)
+        size = os.path.getsize(path)
+        total += (size + 2) // 3 * 4
+        if ctype == PDF:
+            n = pdf_pages(path)
+            if n and n > MAX_PDF_PAGES:
+                raise ReaderError('%s has %d pages; Claude can read at most %d pages per PDF. Upload only the pages for this shipment '
+                                  '(invoice, packing slip, bill of lading, labels), usually 1 to 10 pages.' % (name, n, MAX_PDF_PAGES))
+    if total > MAX_REQUEST_BYTES:
+        raise ReaderError('These files are %.0f MB together; Claude can take about %d MB at once. Upload fewer or smaller files '
+                          '(for example, photos at a lower resolution, or only the pages for this shipment).'
+                          % (sum(os.path.getsize(p) for _, _, p in files) / 1048576, MAX_REQUEST_BYTES * 3 // 4 // 1048576))
+
 
 
 def status():
@@ -71,6 +116,7 @@ def status():
 
 def read(files):
     """files: list of (name, media_type, path). Returns the record as a dict that follows SCHEMA."""
+    check_files(files)
     st = status()
     if not st['ready']:
         raise ReaderError(st['reason'])
