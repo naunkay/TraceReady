@@ -1,0 +1,38 @@
+{
+  "id": "C01",
+  "tier": "C phone photos",
+  "condition": "photo",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Sunridge Farms",
+    "po": "PO-4512",
+    "invoice": "SR-20931",
+    "ship_date": "2026-11-08",
+    "bol": "771204"
+  },
+  "lines": [
+    {
+      "product": "Romaine hearts",
+      "lot": "SR-ROM-1108-B04",
+      "lot_status": "readable",
+      "true_lot": "SR-ROM-1108-B04",
+      "partial_visible": "",
+      "qty_invoice": 40,
+      "qty_packing_slip": 40
+    },
+    {
+      "product": "Green leaf lettuce",
+      "lot": "SR-GLF-1108-B02",
+      "lot_status": "readable",
+      "true_lot": "SR-GLF-1108-B02",
+      "partial_visible": "",
+      "qty_invoice": 25,
+      "qty_packing_slip": 25
+    }
+  ]
+}

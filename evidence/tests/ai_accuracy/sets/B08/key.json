@@ -1,0 +1,38 @@
+{
+  "id": "B08",
+  "tier": "B planted problems",
+  "condition": "scan",
+  "files": {
+    "invoice.pdf": "inv",
+    "packing_slip.pdf": "pk"
+  },
+  "note": "Alfalfa 16 vs 15; mung bean lot on no document.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Sierra Fresh Sprouts",
+    "po": "PO-4541",
+    "invoice": "SFS-2218",
+    "ship_date": "2026-11-11",
+    "bol": "205516"
+  },
+  "lines": [
+    {
+      "product": "Alfalfa sprouts",
+      "lot": "SF-ALF-1111-01",
+      "lot_status": "readable",
+      "true_lot": "SF-ALF-1111-01",
+      "partial_visible": "",
+      "qty_invoice": 16,
+      "qty_packing_slip": 15
+    },
+    {
+      "product": "Mung bean sprouts",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "SF-MNG-1111-06",
+      "partial_visible": "",
+      "qty_invoice": 14,
+      "qty_packing_slip": 14
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "C02",
+  "tier": "C phone photos",
+  "condition": "photo",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Coastal Herb Co.",
+    "po": "PO-4523",
+    "invoice": "CH-3307",
+    "ship_date": "2026-11-09",
+    "bol": "330918"
+  },
+  "lines": [
+    {
+      "product": "Cilantro",
+      "lot": "CH-CIL-1109-02",
+      "lot_status": "readable",
+      "true_lot": "CH-CIL-1109-02",
+      "partial_visible": "",
+      "qty_invoice": 15,
+      "qty_packing_slip": 15
+    },
+    {
+      "product": "Italian parsley",
+      "lot": "CH-PAR-1109-01",
+      "lot_status": "readable",
+      "true_lot": "CH-PAR-1109-01",
+      "partial_visible": "",
+      "qty_invoice": 12,
+      "qty_packing_slip": 12
+    }
+  ]
+}

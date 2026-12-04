@@ -1,0 +1,66 @@
+{
+  "set": "D05",
+  "run": 3,
+  "seconds": 5.4,
+  "usage": {
+    "input_tokens": 6739,
+    "output_tokens": 470
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Pine Hollow Greens",
+    "supplier_street": "",
+    "supplier_city": "Watsonville",
+    "supplier_state": "CA",
+    "supplier_zip": "95076",
+    "supplier_country": "",
+    "supplier_phone": "",
+    "supplier_email": "",
+    "po": "PO-4530",
+    "bol": "902771",
+    "invoice": "PHG-5521",
+    "ship_date": "2026-11-10",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "",
+    "lines": [
+      {
+        "product": "Baby spinach 2.5 lb",
+        "lot": "PH-SPN-1110-09",
+        "qty_invoice": 18,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Spring mix 3 lb",
+        "lot": "PH-SPM-1110-12",
+        "qty_invoice": 22,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Curly kale 24 bunch",
+        "lot": "PH-KAL-1110-03",
+        "qty_invoice": 10,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      }
+    ],
+    "notes": "Only the invoice was provided; no packing slip, BOL or pallet label, so the receive date, receiver, carrier and packer are not recorded. The invoice does not print a unit of measure for the quantities.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:50:30"
+}

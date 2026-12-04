@@ -1,0 +1,38 @@
+{
+  "set": "F01",
+  "run": 3,
+  "seconds": 5.8,
+  "usage": {
+    "input_tokens": 5138,
+    "output_tokens": 474
+  },
+  "error": null,
+  "answer": {
+    "supplier": "",
+    "supplier_street": "",
+    "supplier_city": "",
+    "supplier_state": "",
+    "supplier_zip": "",
+    "supplier_country": "",
+    "supplier_phone": "",
+    "supplier_email": "",
+    "po": "",
+    "bol": "",
+    "invoice": "",
+    "ship_date": "",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "",
+    "lines": [],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "other"
+      }
+    ],
+    "notes": "File 0 is only a bankruptcy Proof of Claim (Kousouris Bros Produce vs. Roman Catholic Archbishop of Baltimore, $981 for perishable produce delivered). It lists no products, lots or quantities and does not appear to belong to this shipment, so the invoice, packing slip and labels are missing.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:50:35"
+}

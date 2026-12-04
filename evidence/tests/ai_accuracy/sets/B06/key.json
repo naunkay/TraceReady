@@ -1,0 +1,39 @@
+{
+  "id": "B06",
+  "tier": "B planted problems",
+  "condition": "clean",
+  "files": {
+    "invoice.pdf": "inv",
+    "label_1.jpg": "lbl",
+    "label_2.jpg": "lbl"
+  },
+  "note": "Cantaloupe lot off the invoice; label half smudged (first characters readable).",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Delta Sun Melons",
+    "po": "PO-4534",
+    "invoice": "DSM-0471",
+    "ship_date": "2026-11-05",
+    "bol": "117605"
+  },
+  "lines": [
+    {
+      "product": "Cantaloupe",
+      "lot": "",
+      "lot_status": "partial",
+      "true_lot": "DS-CAN-1105-21",
+      "partial_visible": "DS-CA",
+      "qty_invoice": 45,
+      "qty_packing_slip": null
+    },
+    {
+      "product": "Honeydew melon",
+      "lot": "DS-HON-1105-08",
+      "lot_status": "readable",
+      "true_lot": "DS-HON-1105-08",
+      "partial_visible": "",
+      "qty_invoice": 24,
+      "qty_packing_slip": null
+    }
+  ]
+}

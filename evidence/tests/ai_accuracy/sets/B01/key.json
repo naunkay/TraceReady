@@ -1,0 +1,40 @@
+{
+  "id": "B01",
+  "tier": "B planted problems",
+  "condition": "packet P01 (lot missing)",
+  "files": {
+    "BOL_902334.pdf": "bol",
+    "Invoice_RC-55102.pdf": "inv",
+    "PackingSlip_PO-4486.pdf": "pk",
+    "PalletLabels_cucumbers.jpg": "lbl"
+  },
+  "note": "",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Rio Claro Growers",
+    "po": "PO-4486",
+    "invoice": "RC-55102",
+    "ship_date": "2026-11-09",
+    "bol": "902334"
+  },
+  "lines": [
+    {
+      "product": "English cucumbers",
+      "lot": "RC-ENG-1109-02",
+      "lot_status": "readable",
+      "true_lot": "RC-ENG-1109-02",
+      "partial_visible": "",
+      "qty_invoice": 30,
+      "qty_packing_slip": 30
+    },
+    {
+      "product": "Slicer cucumbers",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "RC-SLC-1109-07",
+      "partial_visible": "",
+      "qty_invoice": 48,
+      "qty_packing_slip": 48
+    }
+  ]
+}

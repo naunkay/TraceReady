@@ -171,7 +171,7 @@ The page footer states the same in all three languages.
 ## 9. Known limitations
 
 - Not connected to a real mailbox, ERP or the FDA; nothing is sent outside the computer.
-- AI extraction accuracy, cost and speed on real documents are not measured yet.
+- AI extraction accuracy was measured on 36 test sets (mostly generated, 2 real): no silent errors in 102 reads, about 6 s and $0.04 per read (`evidence/reports/TraceReady_AI_Accuracy_Report.pdf`). A pilot on real supplier paperwork is still needed.
 - One user, no login. The signature is a drawn image plus name and time, not a certified e-signature.
 - The pack-date rule for supplier lot codes assumes the supplier puts the pack date (MMDD) in the lot; it must be configured per supplier.
 - A swap between two valid lots of the same delivery is caught only by the human check (see `evidence/data_and_decision_table.md`).

@@ -1,0 +1,147 @@
+{
+  "set": "E01",
+  "run": 3,
+  "seconds": 19.5,
+  "usage": {
+    "input_tokens": 11165,
+    "output_tokens": 2092
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Kousouris Bros. Wholesale Produce Inc.",
+    "supplier_street": "934 S. Lakewood Avenue",
+    "supplier_city": "Baltimore",
+    "supplier_state": "MD",
+    "supplier_zip": "21224",
+    "supplier_country": "USA",
+    "supplier_phone": "410-675-4320",
+    "supplier_email": "",
+    "po": "",
+    "bol": "",
+    "invoice": "08573, 08378, 07393",
+    "ship_date": "",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "",
+    "lines": [
+      {
+        "product": "Carrots",
+        "lot": "",
+        "qty_invoice": 2,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Apples",
+        "lot": "",
+        "qty_invoice": 6,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Oranges",
+        "lot": "",
+        "qty_invoice": 4,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Apples, Granny Smith",
+        "lot": "",
+        "qty_invoice": 2,
+        "qty_packing_slip": null,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Oranges",
+        "lot": "",
+        "qty_invoice": 2,
+        "qty_packing_slip": null,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Peach",
+        "lot": "",
+        "qty_invoice": 1,
+        "qty_packing_slip": null,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Carrots",
+        "lot": "",
+        "qty_invoice": 1,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Celery",
+        "lot": "",
+        "qty_invoice": 6,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Spring Mix",
+        "lot": "",
+        "qty_invoice": 2,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Grape Tomato",
+        "lot": "",
+        "qty_invoice": 1,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Apples, Fuji",
+        "lot": "",
+        "qty_invoice": 1,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Oranges",
+        "lot": "",
+        "qty_invoice": 1,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      }
+    ],
+    "notes": "File 0 is a bankruptcy proof of claim (Roman Catholic Archbishop of Baltimore, $981) with three old handwritten Kousouris Bros. invoices addressed to other customers (Mother Mary Lange, a Baltimore academy, Cristo Rey) plus an envelope; it does not appear to belong to this shipment. Invoice dates (9/22, 9/14, 8/14) have illegible/ambiguous years so ship_date was left blank, no lot codes are shown, and handwritten quantities/units should be verified.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:50:49"
+}

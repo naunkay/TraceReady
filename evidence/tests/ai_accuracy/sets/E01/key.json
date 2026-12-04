@@ -1,0 +1,139 @@
+{
+  "id": "E01",
+  "tier": "E real scan",
+  "condition": "real 6-page black-and-white scan, handwritten invoices",
+  "files": {
+    "kousouris_scan.pdf": "inv"
+  },
+  "note": "Typed by hand from the scan by one reader. Three handwritten invoices (No. 08573, 08378, 07393) for other customers; no lot codes anywhere. Dates are not scored (years unreadable). Invoice 08378 quantities (\"2 cs\", \"2 cs\", \"1 cs\") are hard to read; the key uses the reading that matches the totals: 148.00 + 90.00 + 51.00 = 289.00.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Kousouris Bros. Wholesale Produce",
+    "po": "",
+    "invoice": "08573, 08378, 07393",
+    "ship_date": null,
+    "bol": ""
+  },
+  "lines": [
+    {
+      "product": "Carrots",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 2,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Apples (125 ct)",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 6,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Oranges (113 ct)",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 4,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Apples Granny Smith (100 ct)",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 2,
+      "qty_packing_slip": null,
+      "hard": true
+    },
+    {
+      "product": "Oranges (113 ct)",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 2,
+      "qty_packing_slip": null,
+      "hard": true
+    },
+    {
+      "product": "Peaches",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 1,
+      "qty_packing_slip": null,
+      "hard": true
+    },
+    {
+      "product": "Carrots",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 1,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Celery",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 6,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Spring mix",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 2,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Grape tomatoes",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 1,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Apples Fuji",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 1,
+      "qty_packing_slip": null,
+      "hard": false
+    },
+    {
+      "product": "Oranges (113 ct)",
+      "lot": "",
+      "lot_status": "missing",
+      "true_lot": "",
+      "partial_visible": "",
+      "qty_invoice": 1,
+      "qty_packing_slip": null,
+      "hard": false
+    }
+  ]
+}

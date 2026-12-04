@@ -1,0 +1,69 @@
+{
+  "set": "B01",
+  "run": 3,
+  "seconds": 11.2,
+  "usage": {
+    "input_tokens": 12369,
+    "output_tokens": 1120
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Rio Claro Growers, LLC",
+    "supplier_street": "88 Calle Mercado",
+    "supplier_city": "Nogales",
+    "supplier_state": "AZ",
+    "supplier_zip": "85621",
+    "supplier_country": "USA",
+    "supplier_phone": "(520) 555-0177",
+    "supplier_email": "orders@rioclaro-growers.example",
+    "po": "PO-4486",
+    "bol": "902334",
+    "invoice": "RC-55102",
+    "ship_date": "2026-11-09",
+    "receive_date": "2026-11-10",
+    "received_by": "J. Ortiz",
+    "packer": "Rio Claro Growers packhouse",
+    "carrier": "Coastline Reefer Lines",
+    "lines": [
+      {
+        "product": "Cucumbers, English (seedless) 12 ct carton",
+        "lot": "RC-ENG-1109-02",
+        "qty_invoice": 30,
+        "qty_packing_slip": 30,
+        "unit": "CS",
+        "gtin": "10850022300032",
+        "pack_date": "2026-11-09"
+      },
+      {
+        "product": "Cucumbers, Slicer, Fancy 24 ct carton",
+        "lot": "RC?",
+        "qty_invoice": 48,
+        "qty_packing_slip": 48,
+        "unit": "CS",
+        "gtin": "10850022300049",
+        "pack_date": "2026-11-09"
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "bol"
+      },
+      {
+        "file": 1,
+        "kind": "inv"
+      },
+      {
+        "file": 2,
+        "kind": "pk"
+      },
+      {
+        "file": 3,
+        "kind": "lbl"
+      }
+    ],
+    "notes": "Slicer cucumber lot code is missing from the invoice and packing slip, and is blurred on the pallet label after \"RC\" (the number of unreadable characters is unknown); obtain the full lot code from the supplier. The pulp temperature was recorded as 35 °F against a 34 °F set point, and the receiving time was signed as 05:50 on the packing slip but 05:52 on the BOL.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:50:00"
+}

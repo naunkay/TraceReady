@@ -1,0 +1,38 @@
+{
+  "id": "C07",
+  "tier": "C phone photos",
+  "condition": "photo_poor",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "Dim, blurred, low-resolution photo with glare in a corner.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Mesa Verde Tomato Co.",
+    "po": "PO-4527",
+    "invoice": "MV-11406",
+    "ship_date": "2026-11-06",
+    "bol": "640277"
+  },
+  "lines": [
+    {
+      "product": "Grape tomatoes",
+      "lot": "MV-GRP-1106-11",
+      "lot_status": "readable",
+      "true_lot": "MV-GRP-1106-11",
+      "partial_visible": "",
+      "qty_invoice": 50,
+      "qty_packing_slip": 50
+    },
+    {
+      "product": "Tomatoes on the vine",
+      "lot": "MV-TOV-1106-04",
+      "lot_status": "readable",
+      "true_lot": "MV-TOV-1106-04",
+      "partial_visible": "",
+      "qty_invoice": 28,
+      "qty_packing_slip": 28
+    }
+  ]
+}

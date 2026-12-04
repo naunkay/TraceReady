@@ -1,0 +1,12 @@
+{
+  "id": "F01",
+  "tier": "F wrong paperwork",
+  "condition": "court claim form pages only (no invoice)",
+  "files": {
+    "claim_form_only.pdf": "other"
+  },
+  "note": "",
+  "expect_lines": false,
+  "header": {},
+  "lines": []
+}

@@ -1,0 +1,12 @@
+{
+  "id": "F02",
+  "tier": "F wrong paperwork",
+  "condition": "our own project report (mentions lots and cases, but is not a shipment)",
+  "files": {
+    "project_report_pages.pdf": "other"
+  },
+  "note": "",
+  "expect_lines": false,
+  "header": {},
+  "lines": []
+}

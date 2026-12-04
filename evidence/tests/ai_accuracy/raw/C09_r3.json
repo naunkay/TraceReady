@@ -1,0 +1,61 @@
+{
+  "set": "C09",
+  "run": 3,
+  "seconds": 3.9,
+  "usage": {
+    "input_tokens": 7001,
+    "output_tokens": 416
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Lakeview Organics",
+    "supplier_street": "27 Shoreline Dr",
+    "supplier_city": "Lakeport",
+    "supplier_state": "CA",
+    "supplier_zip": "95453",
+    "supplier_country": "",
+    "supplier_phone": "(707) 555-0152",
+    "supplier_email": "",
+    "po": "PO-4545",
+    "bol": "480120",
+    "invoice": "LVO-1080",
+    "ship_date": "2026-11-08",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "Coastline Reefer Lines",
+    "lines": [
+      {
+        "product": "Celery, 30 ct",
+        "lot": "LO-CEL-1108-0B",
+        "qty_invoice": 30,
+        "qty_packing_slip": 30,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Carrots, 25 lb",
+        "lot": "LO-CAR-1108-8S",
+        "qty_invoice": 20,
+        "qty_packing_slip": 20,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      },
+      {
+        "file": 1,
+        "kind": "pk"
+      }
+    ],
+    "notes": "Packing slip receiving section (received by, date, temperature) is blank; no pallet labels provided for GTIN or pack date.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:50:20"
+}

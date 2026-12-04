@@ -1,0 +1,47 @@
+{
+  "id": "C03",
+  "tier": "C phone photos",
+  "condition": "photo",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Pine Hollow Greens",
+    "po": "PO-4530",
+    "invoice": "PHG-5521",
+    "ship_date": "2026-11-10",
+    "bol": "902771"
+  },
+  "lines": [
+    {
+      "product": "Baby spinach",
+      "lot": "PH-SPN-1110-09",
+      "lot_status": "readable",
+      "true_lot": "PH-SPN-1110-09",
+      "partial_visible": "",
+      "qty_invoice": 18,
+      "qty_packing_slip": 18
+    },
+    {
+      "product": "Spring mix",
+      "lot": "PH-SPM-1110-12",
+      "lot_status": "readable",
+      "true_lot": "PH-SPM-1110-12",
+      "partial_visible": "",
+      "qty_invoice": 22,
+      "qty_packing_slip": 22
+    },
+    {
+      "product": "Curly kale",
+      "lot": "PH-KAL-1110-03",
+      "lot_status": "readable",
+      "true_lot": "PH-KAL-1110-03",
+      "partial_visible": "",
+      "qty_invoice": 10,
+      "qty_packing_slip": 10
+    }
+  ]
+}

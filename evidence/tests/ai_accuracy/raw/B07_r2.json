@@ -1,0 +1,61 @@
+{
+  "set": "B07",
+  "run": 2,
+  "seconds": 4.9,
+  "usage": {
+    "input_tokens": 5165,
+    "output_tokens": 467
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Rio Claro Growers",
+    "supplier_street": "88 Calle Mercado",
+    "supplier_city": "Nogales",
+    "supplier_state": "AZ",
+    "supplier_zip": "85621",
+    "supplier_country": "",
+    "supplier_phone": "(520) 555-0177",
+    "supplier_email": "",
+    "po": "PO-4538",
+    "bol": "902391",
+    "invoice": "RC-55140",
+    "ship_date": "2026-11-08",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "Coastline Reefer Lines",
+    "lines": [
+      {
+        "product": "Mini cucumbers, 6 x 1 lb",
+        "lot": "RC-MIN-1108-04",
+        "qty_invoice": 32,
+        "qty_packing_slip": 32,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Zucchini squash, 20 lb",
+        "lot": "RC-ZUC-1108-02",
+        "qty_invoice": 26,
+        "qty_packing_slip": 24,
+        "unit": "CS",
+        "gtin": "",
+        "pack_date": ""
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      },
+      {
+        "file": 1,
+        "kind": "pk"
+      }
+    ],
+    "notes": "Zucchini squash quantity disagrees: invoice bills 26 CS but the packing slip shows only 24 CS shipped (26 ordered), so count the cases on arrival. The packing slip receipt fields (received by, date, temp) are blank.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:49:12"
+}

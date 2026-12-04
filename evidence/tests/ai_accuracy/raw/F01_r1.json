@@ -1,0 +1,38 @@
+{
+  "set": "F01",
+  "run": 1,
+  "seconds": 6.6,
+  "usage": {
+    "input_tokens": 5138,
+    "output_tokens": 552
+  },
+  "error": null,
+  "answer": {
+    "supplier": "",
+    "supplier_street": "",
+    "supplier_city": "",
+    "supplier_state": "",
+    "supplier_zip": "",
+    "supplier_country": "",
+    "supplier_phone": "",
+    "supplier_email": "",
+    "po": "",
+    "bol": "",
+    "invoice": "",
+    "ship_date": "",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "",
+    "carrier": "",
+    "lines": [],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "other"
+      }
+    ],
+    "notes": "File 0 is not a shipping document: it is a bankruptcy Proof of Claim (Form 410) filed by Kousouris Bros Produce (Baltimore, MD) against the Roman Catholic Archbishop of Baltimore for $981 of perishable produce delivered, and it lists no product lines, lots or quantities. No invoice, packing slip, bill of lading or pallet label was received for this shipment, so the actual shipping papers need to be obtained.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:48:46"
+}

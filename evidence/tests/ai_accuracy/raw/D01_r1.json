@@ -1,0 +1,57 @@
+{
+  "set": "D01",
+  "run": 1,
+  "seconds": 9.0,
+  "usage": {
+    "input_tokens": 3915,
+    "output_tokens": 966
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Rio Claro",
+    "supplier_street": "88 Calle Mercado",
+    "supplier_city": "Nogales",
+    "supplier_state": "AZ",
+    "supplier_zip": "85621",
+    "supplier_country": "",
+    "supplier_phone": "",
+    "supplier_email": "",
+    "po": "PO-4486",
+    "bol": "BOL-902334",
+    "invoice": "2611904",
+    "ship_date": "2026-11-09",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "Rio Claro Growers packhouse",
+    "carrier": "Coastline Reefer Lines",
+    "lines": [
+      {
+        "product": "English Cucumbers 12ct",
+        "lot": "RC-ENG-1109-02",
+        "qty_invoice": 30,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      },
+      {
+        "product": "Cucumbers Slicer 24ct",
+        "lot": "RC-SLC-1109-07",
+        "qty_invoice": 48,
+        "qty_packing_slip": null,
+        "unit": "",
+        "gtin": "",
+        "pack_date": ""
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      }
+    ],
+    "notes": "Slicer cucumbers: 50 ordered but only 48 shipped/invoiced; verify count on receipt. Supplier address is taken from the handwritten TLC source (Rio Claro Growers packhouse), and no packing slip, BOL or receiving signature/date was provided.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:48:38"
+}

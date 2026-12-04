@@ -1,0 +1,47 @@
+{
+  "id": "C06",
+  "tier": "C phone photos",
+  "condition": "photo_poor",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "Dim, blurred, low-resolution photo with glare in a corner.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Valle Fresco Farms",
+    "po": "PO-4519",
+    "invoice": "VF-8812",
+    "ship_date": "2026-11-07",
+    "bol": "558310"
+  },
+  "lines": [
+    {
+      "product": "Red bell peppers",
+      "lot": "VF-RBP-1107-03",
+      "lot_status": "readable",
+      "true_lot": "VF-RBP-1107-03",
+      "partial_visible": "",
+      "qty_invoice": 30,
+      "qty_packing_slip": 30
+    },
+    {
+      "product": "Jalapeño peppers",
+      "lot": "VF-JAL-1107-01",
+      "lot_status": "readable",
+      "true_lot": "VF-JAL-1107-01",
+      "partial_visible": "",
+      "qty_invoice": 20,
+      "qty_packing_slip": 20
+    },
+    {
+      "product": "Roma tomatoes",
+      "lot": "VF-ROM-1107-05",
+      "lot_status": "readable",
+      "true_lot": "VF-ROM-1107-05",
+      "partial_visible": "",
+      "qty_invoice": 36,
+      "qty_packing_slip": 36
+    }
+  ]
+}

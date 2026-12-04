@@ -1,0 +1,37 @@
+{
+  "id": "D07",
+  "tier": "D handwritten",
+  "condition": "handwriting font (chalkduster), photographed",
+  "files": {
+    "invoice_photo.jpg": "inv"
+  },
+  "note": "",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Sierra Fresh Sprouts",
+    "po": "PO-4541",
+    "invoice": "SFS-2218",
+    "ship_date": "2026-11-11",
+    "bol": "205516"
+  },
+  "lines": [
+    {
+      "product": "Alfalfa sprouts",
+      "lot": "SF-ALF-1111-01",
+      "lot_status": "readable",
+      "true_lot": "SF-ALF-1111-01",
+      "partial_visible": "",
+      "qty_invoice": 16,
+      "qty_packing_slip": null
+    },
+    {
+      "product": "Mung bean sprouts",
+      "lot": "SF-MNG-1111-06",
+      "lot_status": "readable",
+      "true_lot": "SF-MNG-1111-06",
+      "partial_visible": "",
+      "qty_invoice": 14,
+      "qty_packing_slip": null
+    }
+  ]
+}

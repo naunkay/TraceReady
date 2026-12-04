@@ -1,0 +1,40 @@
+{
+  "id": "D01",
+  "tier": "D handwritten",
+  "condition": "real phone photo of a hand-filled invoice",
+  "files": {
+    "handwritten_invoice.jpg": "inv"
+  },
+  "note": "Typed by hand from the photo. Slicers: 50 ordered, 48 shipped and billed (48 x 14.25 = 684); 48 is the key, 50 also accepted.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Rio Claro",
+    "po": "PO-4486",
+    "invoice": "2611904",
+    "ship_date": "2026-11-09",
+    "bol": "902334"
+  },
+  "lines": [
+    {
+      "product": "English cucumbers",
+      "lot": "RC-ENG-1109-02",
+      "lot_status": "readable",
+      "true_lot": "RC-ENG-1109-02",
+      "partial_visible": "",
+      "qty_invoice": 30,
+      "qty_packing_slip": null
+    },
+    {
+      "product": "Slicer cucumbers",
+      "lot": "RC-SLC-1109-07",
+      "lot_status": "readable",
+      "true_lot": "RC-SLC-1109-07",
+      "partial_visible": "",
+      "qty_invoice": 48,
+      "qty_packing_slip": null,
+      "alt_qty_invoice": [
+        50
+      ]
+    }
+  ]
+}

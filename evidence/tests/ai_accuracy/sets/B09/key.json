@@ -1,0 +1,38 @@
+{
+  "id": "B09",
+  "tier": "B planted problems",
+  "condition": "scan",
+  "files": {
+    "invoice.pdf": "inv",
+    "packing_slip.pdf": "pk"
+  },
+  "note": "Look-alike characters in lots (0/O, 8/B, S/5).",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Lakeview Organics",
+    "po": "PO-4545",
+    "invoice": "LVO-1080",
+    "ship_date": "2026-11-08",
+    "bol": "480120"
+  },
+  "lines": [
+    {
+      "product": "Celery",
+      "lot": "LO-CEL-1108-0B",
+      "lot_status": "readable",
+      "true_lot": "LO-CEL-1108-0B",
+      "partial_visible": "",
+      "qty_invoice": 30,
+      "qty_packing_slip": 30
+    },
+    {
+      "product": "Carrots",
+      "lot": "LO-CAR-1108-8S",
+      "lot_status": "readable",
+      "true_lot": "LO-CAR-1108-8S",
+      "partial_visible": "",
+      "qty_invoice": 20,
+      "qty_packing_slip": 20
+    }
+  ]
+}

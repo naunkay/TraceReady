@@ -1,0 +1,38 @@
+{
+  "id": "C08",
+  "tier": "C phone photos",
+  "condition": "photo_poor",
+  "files": {
+    "invoice.jpg": "inv",
+    "packing_slip.jpg": "pk"
+  },
+  "note": "Dim, blurred, low-resolution photo with glare in a corner.",
+  "expect_lines": true,
+  "header": {
+    "supplier": "Rio Claro Growers",
+    "po": "PO-4538",
+    "invoice": "RC-55140",
+    "ship_date": "2026-11-08",
+    "bol": "902391"
+  },
+  "lines": [
+    {
+      "product": "Mini cucumbers",
+      "lot": "RC-MIN-1108-04",
+      "lot_status": "readable",
+      "true_lot": "RC-MIN-1108-04",
+      "partial_visible": "",
+      "qty_invoice": 32,
+      "qty_packing_slip": 32
+    },
+    {
+      "product": "Zucchini squash",
+      "lot": "RC-ZUC-1108-02",
+      "lot_status": "readable",
+      "true_lot": "RC-ZUC-1108-02",
+      "partial_visible": "",
+      "qty_invoice": 26,
+      "qty_packing_slip": 26
+    }
+  ]
+}

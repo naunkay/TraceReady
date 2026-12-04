@@ -1,0 +1,82 @@
+{
+  "set": "A03",
+  "run": 1,
+  "seconds": 7.6,
+  "usage": {
+    "input_tokens": 9647,
+    "output_tokens": 583
+  },
+  "error": null,
+  "answer": {
+    "supplier": "Valle Fresco Farms",
+    "supplier_street": "415 Orchard Ave",
+    "supplier_city": "Fresno",
+    "supplier_state": "CA",
+    "supplier_zip": "93706",
+    "supplier_country": "",
+    "supplier_phone": "(559) 555-0161",
+    "supplier_email": "",
+    "po": "PO-4519",
+    "bol": "558310",
+    "invoice": "VF-8812",
+    "ship_date": "2026-11-07",
+    "receive_date": "",
+    "received_by": "",
+    "packer": "Valle Fresco Farms",
+    "carrier": "Coastline Reefer Lines",
+    "lines": [
+      {
+        "product": "Red bell peppers 11 lb",
+        "lot": "VF-RBP-1107-03",
+        "qty_invoice": 30,
+        "qty_packing_slip": 30,
+        "unit": "CS",
+        "gtin": "10850033400019",
+        "pack_date": "2026-11-07"
+      },
+      {
+        "product": "Jalapeño peppers 10 lb",
+        "lot": "VF-JAL-1107-01",
+        "qty_invoice": 20,
+        "qty_packing_slip": 20,
+        "unit": "CS",
+        "gtin": "10850033400026",
+        "pack_date": "2026-11-07"
+      },
+      {
+        "product": "Roma tomatoes 25 lb",
+        "lot": "VF-ROM-1107-05",
+        "qty_invoice": 36,
+        "qty_packing_slip": 36,
+        "unit": "CS",
+        "gtin": "10850033400033",
+        "pack_date": "2026-11-07"
+      }
+    ],
+    "documents": [
+      {
+        "file": 0,
+        "kind": "inv"
+      },
+      {
+        "file": 1,
+        "kind": "pk"
+      },
+      {
+        "file": 2,
+        "kind": "lbl"
+      },
+      {
+        "file": 3,
+        "kind": "lbl"
+      },
+      {
+        "file": 4,
+        "kind": "lbl"
+      }
+    ],
+    "notes": "Packing slip receiving section (received by, date, temperature) is blank; record receipt date and temperature.",
+    "model": "claude-opus-5-5"
+  },
+  "at": "2026-12-04 16:48:02"
+}
