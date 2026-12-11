@@ -47,12 +47,17 @@ For a mid-size produce distributor today:
 
 ## 4. Start it
 
-You need **Python 3.8 or newer** (macOS: already installed if you have Anaconda; otherwise from python.org). Nothing else to install.
+**Live demo, nothing to install:** https://traceready-demo.onrender.com/ (free hosting: the first load can take about 50 seconds while the server wakes up; reloading the page restarts the story for everyone using it).
+
+To run it on your own computer you need **Python 3.8 or newer** (macOS: already installed if you have Anaconda; otherwise from python.org). Nothing else to install.
 
 ```bash
-cd ~/Desktop/TraceReady/AI-marketing-capstone
+git clone https://github.com/naunkay/TraceReady.git
+cd TraceReady
 python3 backend/app.py
 ```
+
+On Windows, use `python` instead of `python3`.
 
 The browser opens **http://localhost:8000** by itself. Stop the server with `Ctrl + C`.
 
@@ -146,7 +151,7 @@ While the server runs, these links show what has been stored (open them in the b
 ## 7. What is in this folder
 
 ```
-AI-marketing-capstone/
+TraceReady/
 ├── README.md            this guide
 ├── TECHNICAL.md         how the platform is built: structure, data model, fields, API
 ├── requirements-dev.txt optional developer tools (the app itself needs nothing)
