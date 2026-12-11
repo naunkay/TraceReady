@@ -1,12 +1,13 @@
 # Stakeholder findings
 
-Our Phase 2 stakeholder evidence comes from three sources, kept apart so measured findings are not confused with assumptions:
+Our stakeholder evidence comes from four sources, kept apart so measured findings are not confused with assumptions:
 
 | Source | What it is | Status |
 |---|---|---|
 | A. Phase 1 secondary research | Industry roundtable, FDA tabletop exercises, B2B switching research, competitor offers | Published evidence |
 | B. Internal design reviews | The team clicked through every prototype version and recorded what was confusing or wrong | Real, done by the team |
 | C. Persona walkthroughs | Team members role-played three target users, built from source A, through the full demo | Done by the team |
+| D. AI-simulated stakeholder evaluations | Nine AI-generated evaluations: three roles, three scenarios each | **Simulated**, not real customers; used to find risks and hypotheses, not as demand evidence |
 
 ## A. What published evidence says about the users
 
@@ -41,6 +42,21 @@ Each persona was written from source A, then one team member walked through the 
 | **Receiving clerk**, mid-size produce distributor, 6 years on the dock, paper log + Excel | Receive the Rio Claro delivery; resolve missing lot and 50 vs 48 | "I like that it tells me what's wrong before I sign, not after." | "If the AI reads the lot wrong and I'm busy, I'll just click through." | Signing is blocked while a rule fails; the misread-lot case became our main harmful-error test |
 | **QA / food-safety manager**, responsible for FDA requests and recalls | Answer the FDA 24-hour request; run the recall | "The spreadsheet in one click is the part I'd show my boss." | "Can I prove every case is accounted for, including what was sold before the notice?" | Recall response sheet with destroyed + sold per store; confirm blocked when totals do not add up |
 | **Owner / operations manager**, 45 employees, no IT staff | Watch the 5-minute demo; consider price | "If it works with the emails we already get, my team doesn't have to learn a new system." | "I'm not replacing my ERP, and I won't pay before I see it on our own paperwork." | Positioning as a complement; $199 30-day proof of value on their documents (to be tested) |
+
+## D. AI-simulated stakeholder evaluations (nine)
+
+We have not yet interviewed real distributors. To surface hypotheses, we ran nine AI-simulated evaluations: three roles (owner / general manager, office / traceability coordinator, QA / food-safety lead), each in three scenarios that varied workload, current process and business priorities.
+
+**Result.** Interest was conditional: three scenarios wanted to learn more, three wanted to see a demo and three wanted to discuss a limited pilot. Interest rose with recurring review volume. We treat this as risk-finding, not evidence of demand.
+
+| What the simulated roles worried about | What we changed |
+|---|---|
+| "A missed gap or conflict leaves a record that only looks reviewed." | Approval is locked until every issue is resolved; every value shows its source |
+| "It may create a second record rather than reduce work." | Target firms with recurring exceptions; work on existing files, no new system |
+| "I would want evidence on net hours before I spend time on a demo." | The paid pilot measures net minutes per resolved exception first |
+| Price may exceed value for low-volume users | Qualify on exception workload, not company size |
+
+Summarized in the Final Written Portfolio §4.1 and the Phase 2 submission §5.
 
 ## What we still need to learn from real stakeholders
 

@@ -163,7 +163,8 @@ AI-marketing-capstone/
 | Companies, people, addresses, lots, quantities, documents, emails | **Synthetic.** Invented for the cucumber story; any resemblance to real businesses is accidental |
 | FDA column layout, Key Data Elements, 24-hour spreadsheet | Real requirement (FSMA 204, 21 CFR Part 1 Subpart S) |
 | Inbox | **Simulated:** `data/inbox/*.eml` released by a story clock |
-| AI extraction | **Simulated:** returns the checked answers in `data/expected/` |
+| AI reading of documents you upload | **Implemented:** Claude reads them live (needs `ANTHROPIC_API_KEY`; enabled on the live demo) and was tested in `evidence/tests/ai_accuracy/` |
+| AI reading in the guided sample story | **Simulated:** returns the checked answers in `data/expected/` so the story is repeatable and free |
 | Validation rules, approvals, signatures, database, FDA export | **Implemented** and tested (`evidence/tests/`) |
 
 The page footer states the same in all three languages.

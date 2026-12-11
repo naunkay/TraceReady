@@ -9,4 +9,4 @@
 | AI Use Record | [`ai_use_record.md`](ai_use_record.md) |
 | Contributions | [`contributions.md`](contributions.md) |
 
-**Labels used throughout.** *Synthetic*: all companies, people, lots and documents in `data/` are invented. *Simulated*: the inbox (a folder of `.eml` files released by a story clock) and the AI extraction (returns checked answers). *Not yet implemented*: real model call, real mailbox, user accounts, ERP integration, sending to the FDA. *Measured* vs *forecast* is marked in `tests/README.md`.
+**Labels used throughout.** *Synthetic*: all companies, people, lots and documents in `data/` are invented. *Simulated*: the inbox (a folder of `.eml` files released by a story clock) and the AI answers in the guided sample story (checked answers). *Implemented*: AI reading of uploaded documents with a live model, tested in `tests/ai_accuracy/`. *Not yet implemented*: real mailbox, user accounts, ERP integration, sending to the FDA. *Measured* vs *forecast* is marked in `tests/README.md`.
